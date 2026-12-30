@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Prueba Wendy Bienes Raíces | Tarjeta Digital NFC</title>
+  <meta name="description" content="Prueba Wendy Bienes Raíces en Morelia, Michoacán. Asesoría inmobiliaria profesional, contacto directo por WhatsApp, ubicación y horarios en un toque." />
+  <meta name="theme-color" content="#121A24" />
+
+  <!-- Favicon e ícono para pantalla de inicio -->
+  <link rel="icon" type="image/webp" href="favicon.webp" />
+  <link rel="apple-touch-icon" href="favicon.webp" />
+
+  <!-- Open Graph / Vista previa WhatsApp (1200x630px < 150KB) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Prueba Wendy Bienes Raíces · Tarjeta Digital" />
+  <meta property="og:description" content="Asesoría inmobiliaria en Morelia, Michoacán. Contacto por WhatsApp, redes sociales, ubicación y horarios en un toque." />
+  <meta property="og:url" content="https://bienesraices.go-vex.mx/prueba-wendy/" />
+  <meta property="og:image" content="https://bienesraices.go-vex.mx/prueba-wendy/og-preview.webp" />
+  <meta property="og:image:secure_url" content="https://bienesraices.go-vex.mx/prueba-wendy/og-preview.webp" />
+  <meta property="og:image:type" content="image/webp" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prueba Wendy Bienes Raíces · Tarjeta Digital" />
+  <meta name="twitter:description" content="Asesoría inmobiliaria en Morelia, Michoacán. Contacto directo por WhatsApp, redes y ubicación." />
+  <meta name="twitter:image" content="https://bienesraices.go-vex.mx/prueba-wendy/og-preview.webp" />
+
+  <!-- Privacidad de referencia -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- Content Security Policy (CSP) configurada para Firebase Firestore -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://firestore.googleapis.com https://*.googleapis.com https://*.firebaseio.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+
+  <!-- Google Fonts: Inter + EB Garamond + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F8F9FA',
+            obsidian: '#111827',
+            midnight: '#0F172A',
+            slateDark: '#1E293B',
+            muted: '#6B7280',
+            cardBorder: '#E5E7EB',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serifCard: ['"EB Garamond"', 'Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 10px 28px -8px rgba(17, 24, 39, 0.08), 0 2px 6px -1px rgba(17, 24, 39, 0.04)',
+            cardHover: '0 14px 34px -8px rgba(17, 24, 39, 0.12), 0 4px 10px -2px rgba(17, 24, 39, 0.05)',
+            walletPass: '0 16px 32px -10px rgba(17, 24, 39, 0.22), 0 3px 8px -2px rgba(17, 24, 39, 0.08)',
+            pill: '0 8px 22px -6px rgba(15, 23, 42, 0.38)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --hero-start: #121A24;
+      --hero-end: #070A0E;
+      --hero-glow: rgba(200, 160, 69, 0.24);
+      --brand-accent: #9E741E;
+      --brand-tint: #FAF3E4;
+      --hold-ring-color: #C8A045;
+      --logo-bg: #121A24;
+      --logo-ring: #C8A045;
+    }
+
+    /* Altura visible exacta en móvil (respaldo 100vh -> 100dvh) */
+    .app-vh {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Recorte horizontal sin crear contenedor de scroll interno */
+    .clip-x {
+      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    #app-shell {
+      opacity: 0;
+      transform: scale(0.985);
+      filter: blur(6px);
+      transition:
+        opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #app-shell {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready .reveal-item {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Divisor vertical desvanecido */
+    .card-vertical-divider {
+      width: 1px;
+      background: linear-gradient(to bottom, transparent 0%, #C9CDD2 16%, #C9CDD2 84%, transparent 100%);
+    }
+
+    /* Escena y giro 3D */
+    .flip-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #flip-inner {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #bank-flip-inner {
+      cursor: default;
+    }
+    .flip-card-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .flip-face {
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-face-front {
+      position: relative;
+      z-index: 2;
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+    }
+    .flip-face-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      pointer-events: none;
+    }
+    .flip-card-inner.is-flipped .flip-face-front {
+      pointer-events: none;
+      z-index: 1;
+    }
+    .flip-card-inner.is-flipped .flip-face-back {
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Una vez terminado el giro bancario, se aplana a 2D para que los toques al copiar sean exactos */
+    .flip-card-inner.flip-settled {
+      transform: none !important;
+      -webkit-transform: none !important;
+      transform-style: flat;
+      -webkit-transform-style: flat;
+      transition: none;
+      will-change: auto;
+    }
+    .flip-card-inner.flip-settled .flip-face-front { display: none; }
+    .flip-card-inner.flip-settled .flip-face-back {
+      position: relative;
+      inset: auto;
+      transform: none;
+      -webkit-transform: none;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Despliegue y cierre suave */
+    .drawer-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        grid-template-rows 0.52s cubic-bezier(0.45, 0, 0.55, 1) 0.14s,
+        opacity 0.3s ease,
+        transform 0.45s cubic-bezier(0.45, 0, 0.55, 1) 0.08s;
+    }
+    .drawer-collapse.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease,
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-collapse-inner { overflow: hidden; }
+
+    /* Entrada escalonada solo al abrir; salida pareja al cerrar */
+    .bento-stagger {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.45, 0, 0.55, 1),
+        box-shadow 0.15s ease;
+    }
+    .drawer-collapse.is-open .bento-stagger {
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.15s ease;
+    }
+    .drawer-collapse.is-open .bento-stagger:nth-child(1) { transition-delay: 80ms; }
+    .drawer-collapse.is-open .bento-stagger:nth-child(2) { transition-delay: 140ms; }
+    .drawer-collapse.is-open .bento-stagger:nth-child(3) { transition-delay: 200ms; }
+    .drawer-collapse.is-open .bento-stagger:nth-child(4) { transition-delay: 260ms; }
+    .drawer-collapse.is-open .bento-stagger:nth-child(5) { transition-delay: 320ms; }
+    .drawer-collapse.is-open .bento-stagger:nth-child(6) { transition-delay: 380ms; }
+
+    /* Long press en logo -> overlay oscuro con anillo luminoso para abrir admin.html */
+    #logo-wrapper,
+    #logo-wrapper img {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #logo-wrapper { cursor: pointer; }
+
+    #admin-hold-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(11, 18, 32, 0.84);
+      -webkit-backdrop-filter: blur(12px) saturate(120%);
+      backdrop-filter: blur(12px) saturate(120%);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #admin-hold-overlay.is-active { opacity: 1; }
+    #admin-hold-ring-wrap {
+      position: fixed;
+      width: 102px;
+      height: 102px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #admin-hold-overlay.is-active #admin-hold-ring-wrap { transform: scale(1); }
+    #admin-hold-overlay.is-completing #admin-hold-ring-wrap { transform: scale(1.05); }
+    #admin-hold-svg {
+      position: absolute;
+      inset: -16px;
+      width: 134px;
+      height: 134px;
+      overflow: visible;
+      transform: rotate(-90deg);
+    }
+    #admin-hold-track { stroke: rgba(255, 255, 255, 0.16); }
+    #admin-hold-circle {
+      stroke: var(--hold-ring-color);
+      stroke-dasharray: 295.31;
+      stroke-dashoffset: 295.31;
+      filter: drop-shadow(0 0 6px var(--hold-ring-color));
+      transition: stroke-dashoffset 0.18s ease-out;
+    }
+    #admin-hold-overlay.is-holding #admin-hold-circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    #admin-hold-overlay.is-completing #admin-hold-circle {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.22s ease-out;
+    }
+    #admin-hold-label {
+      position: fixed;
+      left: 50%;
+      width: max-content;
+      max-width: 86vw;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: rgba(255, 255, 255, 0.64);
+      transform: translate(-50%, 6px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+    }
+    #admin-hold-overlay.is-active #admin-hold-label { transform: translate(-50%, 0); }
+    #admin-hold-overlay.is-completing #admin-hold-label { color: rgba(255, 255, 255, 0.92); }
+
+    /* Modales con fondo oscuro blindado */
+    #bank-modal-backdrop, #picker-modal-backdrop, #hours-modal-backdrop {
+      background-color: rgba(11, 18, 32, 0.86);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .modal-backdrop { transition: opacity 0.26s ease; }
+    .modal-backdrop.is-hidden { opacity: 0; pointer-events: none; }
+    .modal-card { transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+    .modal-card.is-hidden { opacity: 0; transform: scale(0.93) translateY(14px); }
+    .bank-view { transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bank-view.view-hidden { opacity: 0; transform: scale(0.96) translateY(8px); pointer-events: none; }
+
+    /* Botones completos copiables */
+    .copy-field-btn {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+    }
+    .copy-field-btn:active { transform: scale(0.985); }
+    .copy-pill { transition: background-color 0.18s ease, color 0.18s ease; }
+    .copy-field-btn.is-copied {
+      background-color: var(--copy-soft, #FAF3E4) !important;
+      border-color: var(--copy-border, rgba(158, 116, 30, 0.55)) !important;
+      box-shadow: 0 0 0 2px var(--copy-ring, rgba(158, 116, 30, 0.15));
+    }
+    .copy-field-btn.is-copied .copy-pill {
+      background-color: var(--copy-accent, #9E741E) !important;
+      color: #FFFFFF !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Toast */
+    #toast-saved {
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="app-vh clip-x bg-[#F8F9FA] sm:py-6 flex justify-center items-start font-sans text-[#111827] antialiased tracking-editorial selection:bg-[#0F172A] selection:text-white">
+
+  <!-- CONTENEDOR MÓVIL PRINCIPAL -->
+  <div id="app-shell" class="app-vh clip-x relative w-full max-w-[430px] sm:min-h-0 bg-[#F8F9FA] sm:border sm:border-[#E5E7EB] sm:rounded-[38px] sm:shadow-[0_28px_80px_-16px_rgba(17,24,39,0.20)] flex flex-col justify-between">
+
+    <!-- Cabecera Superior Azul Marino Profundo -->
+    <div
+      id="hero-banner"
+      class="absolute top-0 inset-x-0 h-[144px] pointer-events-none overflow-hidden"
+      style="background: linear-gradient(135deg, var(--hero-start) 0%, var(--hero-end) 100%);"
+    >
+      <div
+        id="hero-glow"
+        class="absolute -top-14 left-1/2 -translate-x-1/2 w-[330px] h-[196px] rounded-full"
+        style="background: radial-gradient(circle at 50% 30%, var(--hero-glow) 0%, rgba(18, 26, 36, 0) 70%);"
+      ></div>
+    </div>
+
+    <main class="relative z-10 px-4 pt-[66px] pb-2 flex-1 flex flex-col">
+
+      <!-- ================================================================= -->
+      <!-- 1. HERO CON LOGO CIRCULAR + BOTÓN PRINCIPAL                       -->
+      <!-- ================================================================= -->
+      <section class="reveal-item relative bg-[#FFFFFF] border border-[#E5E7EB] rounded-[24px] shadow-card px-5 pt-[49px] pb-4 text-center" style="transition-delay: 80ms;">
+
+        <!-- Logo Circular (mantener presionado abre /admin.html?id=prueba-wendy) -->
+        <div
+          id="logo-wrapper"
+          class="absolute -top-[41px] left-1/2 -translate-x-1/2 w-[82px] h-[82px] rounded-full ring-[3px] shadow-md flex items-center justify-center overflow-hidden p-[11px]"
+          style="background-color: var(--logo-bg); --tw-ring-color: var(--logo-ring);"
+        >
+          <span id="logo-fallback" class="text-[24px] font-extrabold tracking-tight select-none" style="color: var(--brand-accent);">PW</span>
+          <img
+            id="biz-logo"
+            alt="Logo Prueba Wendy Bienes Raíces"
+            draggable="false"
+            class="hidden w-full h-full object-contain block pointer-events-none select-none"
+          />
+        </div>
+
+        <h1 id="card-name" class="text-[21px] font-bold text-[#111827] leading-tight tracking-editorial">
+          Prueba Wendy Bienes Raíces
+        </h1>
+        <p id="card-role" class="text-[13px] font-normal text-[#6B7280] mt-0.5">
+          Asesoría Inmobiliaria · Morelia, Michoacán
+        </p>
+
+        <!-- Botón Principal Único ("Guardar contacto") -->
+        <div id="hero-cta-wrap" class="mt-3.5"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 2. TARJETA 3D GIRATORIA                                           -->
+      <!-- ================================================================= -->
+      <section class="reveal-item mt-3.5" style="transition-delay: 180ms;">
+        <div id="flip-scene" class="flip-scene">
+          <div id="flip-inner" class="flip-card-inner" style="min-height: 226px;">
+
+            <!-- FRENTE -->
+            <div id="face-front" class="flip-face flip-face-front select-none">
+              <div class="h-full flex flex-col justify-between rounded-[20px] bg-[#FFFFFF] border border-[#121A24]/20 shadow-walletPass overflow-hidden">
+
+                <div class="flex-1 min-h-[178px] grid grid-cols-[43%_1px_1fr] items-center gap-3 px-4 py-6 bg-[#FFFFFF]">
+                  <div class="flex items-center justify-center pr-1">
+                    <div id="front-logo-fallback" class="w-[82px] h-[82px] rounded-2xl flex items-center justify-center text-[25px] font-extrabold tracking-tight" style="background-color: var(--brand-tint); color: var(--brand-accent);">PW</div>
+                    <img
+                      id="front-logo-img"
+                      alt="Logo Prueba Wendy Bienes Raíces"
+                      class="hidden w-full max-w-[118px] h-auto object-contain block"
+                    />
+                  </div>
+
+                  <div class="card-vertical-divider self-stretch my-1"></div>
+
+                  <div id="front-preview-list" class="space-y-3.5 pl-1.5 text-[#111827] min-w-0"></div>
+                </div>
+
+                <!-- Franja inferior gris claro con nombre -->
+                <div class="bg-[#F0F1F2] px-4 py-2.5 flex items-center justify-center border-t border-[#E5E7EB]/80">
+                  <p id="front-strip-name" class="font-serifCard text-[17.5px] font-semibold text-[#121A24] tracking-tight truncate">
+                    Prueba Wendy Bienes Raíces · Morelia
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- REVERSO -->
+            <div id="face-back" class="flip-face flip-face-back select-none">
+              <div
+                class="h-full flex flex-col items-center justify-center rounded-[20px] border border-white/15 shadow-walletPass px-6 py-5 text-center"
+                style="background: linear-gradient(145deg, var(--hero-start) 0%, var(--hero-end) 100%);"
+              >
+                <div
+                  id="back-logo-box"
+                  class="w-[104px] h-[104px] rounded-full shadow-md flex items-center justify-center overflow-hidden p-[10px]"
+                  style="background-color: var(--logo-bg); border: 2px solid var(--logo-ring);"
+                >
+                  <span id="back-logo-fallback" class="text-[28px] font-extrabold tracking-tight select-none" style="color: var(--brand-accent);">PW</span>
+                  <img
+                    id="back-logo-img"
+                    alt="Logo Prueba Wendy Bienes Raíces"
+                    class="hidden w-full h-full object-contain block"
+                  />
+                </div>
+                <p id="back-card-role" class="text-[11px] uppercase tracking-[0.2em] font-semibold mt-3.5" style="color: var(--hold-ring-color);">
+                  Bienes Raíces · Morelia
+                </p>
+                <p class="text-[11.5px] text-[#94A3B8] mt-1">
+                  Elige una opción abajo para conectar
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 3. BOTÓN ABAJO DE LA TARJETA ("VER REDES Y LLAMAR AHORA")         -->
+      <!-- ================================================================= -->
+      <section id="flip-cta-section" class="reveal-item mt-3" style="transition-delay: 240ms;">
+        <button
+          id="flip-cta-btn"
+          type="button"
+          class="w-full rounded-[17px] bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#9E741E]/40 px-4 py-3 shadow-card active:scale-[0.985] transition-all duration-200 flex items-center justify-between gap-3 text-left"
+        >
+          <div class="min-w-0">
+            <p id="cta-eyebrow" class="text-[10px] uppercase tracking-wider font-semibold text-[#6B7280] leading-tight">
+              Reverso · Contacto directo
+            </p>
+            <p id="cta-label" class="text-[14px] font-semibold text-[#111827] leading-snug mt-0.5 truncate">
+              Ver redes y llamar ahora
+            </p>
+          </div>
+          <span
+            id="cta-icon-wrap"
+            class="shrink-0 w-9 h-9 rounded-full bg-[#0F172A] text-white flex items-center justify-center transition-transform duration-500"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </span>
+        </button>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- 4. BOTONES ESTILO BENTO DINÁMICOS (SE DESPLIEGAN AL GIRAR)        -->
+      <!-- ================================================================= -->
+      <div id="actions-drawer" class="drawer-collapse">
+        <div class="drawer-collapse-inner">
+          <div id="actions-grid" class="pt-3 grid grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- 5. BENTO INFERIOR: TRANSFERIR + UBICACIÓN Y HORARIOS EN VIVO      -->
+      <!-- ================================================================= -->
+      <section id="bottom-bento-section" class="hidden reveal-item mt-3" style="transition-delay: 300ms;">
+        <div id="bottom-bento-grid" class="grid grid-cols-1 gap-3">
+
+          <!-- Tarjeta: Datos para transferir (se oculta si no hay cuentas) -->
+          <button
+            id="btn-open-bank-modal"
+            type="button"
+            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+          >
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div
+                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                >
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </div>
+                <div id="bank-inline-title" class="min-w-0">
+                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Datos para transferir</h2>
+                  <p id="bank-card-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Ver CLABE y datos</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div id="bank-compact-title" class="hidden mt-2.5 min-w-0">
+              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Transferir</h2>
+              <p id="bank-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Ver CLABE</p>
+            </div>
+
+            <div id="bank-preview-wrap" class="mt-2.5"></div>
+          </button>
+
+          <!-- Tarjeta: Cómo llegar (Ubicación en Google Maps) -->
+          <a
+            id="btn-open-maps-card"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+          >
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div
+                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                >
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div id="maps-inline-title" class="min-w-0">
+                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Ubicación</h2>
+                  <p id="maps-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Morelia, Michoacán</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div id="maps-compact-title" class="hidden mt-2.5 min-w-0">
+              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Ubicación</h2>
+              <p id="maps-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Morelia, Mich.</p>
+            </div>
+          </a>
+
+          <!-- Tarjeta: Horarios en vivo (America/Mexico_City) -->
+          <button
+            id="btn-open-hours-modal"
+            type="button"
+            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+          >
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div
+                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                >
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+                <div id="hours-inline-title" class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span id="hours-inline-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                    <h2 id="hours-inline-status" class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Horarios</h2>
+                  </div>
+                  <p id="hours-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Lun – Sáb · 9:00 – 19:00</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <div id="hours-compact-title" class="hidden mt-2.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="hours-compact-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                <h2 id="hours-compact-status" class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Horarios</h2>
+              </div>
+              <p id="hours-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Lun – Sáb</p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA COMPACTO -->
+    <footer class="reveal-item relative z-10 py-3.5 text-center" style="transition-delay: 340ms;">
+      <p id="footer-text" class="text-[11px] font-medium text-[#6B7280]/85 tracking-wide">
+        Prueba Wendy Bienes Raíces · Morelia, Michoacán
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- OVERLAY OCULTO PARA ABRIR ADMIN AL MANTENER PRESIONADO EL LOGO -->
+  <div id="admin-hold-overlay" aria-hidden="true">
+    <div id="admin-hold-ring-wrap">
+      <svg id="admin-hold-svg" viewBox="-15 -15 130 130">
+        <circle id="admin-hold-track" cx="50" cy="50" r="47" fill="none" stroke-width="3" />
+        <circle id="admin-hold-circle" cx="50" cy="50" r="47" fill="none" stroke-width="3.6" stroke-linecap="round" />
+      </svg>
+      <div
+        id="admin-hold-logo-circle"
+        class="w-[82px] h-[82px] rounded-full shadow-lg flex items-center justify-center overflow-hidden p-[11px]"
+        style="background-color: var(--logo-bg);"
+      >
+        <span id="admin-hold-fallback" class="text-[24px] font-extrabold tracking-tight select-none" style="color: var(--brand-accent);">PW</span>
+        <img id="admin-hold-img" alt="" class="hidden w-full h-full object-contain block" />
+      </div>
+    </div>
+    <p id="admin-hold-label">Abriendo panel de configuración</p>
+  </div>
+
+  <!-- MODAL HORARIOS EN VIVO -->
+  <div id="hours-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hours-modal-title" class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto">
+    <div id="hours-modal-card" class="modal-card is-hidden w-[95%] max-w-[390px] my-auto flex flex-col gap-3">
+      <div class="w-full flex items-center justify-between text-white px-1 gap-2">
+        <div>
+          <p id="hours-modal-title" class="text-[15.5px] font-bold tracking-tight">Horarios de atención</p>
+          <p class="text-[11.5px] text-white/80">Hora local · Morelia, Mich. (Centro de México)</p>
+        </div>
+        <button type="button" data-close-hours class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">Cerrar ✕</button>
+      </div>
+      <div class="w-full rounded-[22px] bg-[#FFFFFF] border border-[#E5E7EB] p-4 shadow-lg">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#E5E7EB]">
+          <div class="flex items-center gap-2">
+            <span id="hours-modal-dot" class="w-2.5 h-2.5 rounded-full bg-[#10B981]"></span>
+            <span id="hours-modal-badge" class="text-[13.5px] font-bold text-[#111827]">Abierto ahora</span>
+          </div>
+          <span id="hours-modal-clock" class="text-[11.5px] font-mono text-[#6B7280]"></span>
+        </div>
+        <ul id="hours-week-list" class="space-y-2 text-[13px]"></ul>
+      </div>
+      <button type="button" data-close-hours class="w-full mt-0.5 rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all">
+        <span>Cerrar y volver ↑</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL SELECTOR DE TELÉFONOS / WHATSAPP (CUANDO HAY 2+) -->
+  <div id="picker-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="picker-modal-title" class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto">
+    <div id="picker-modal-card" class="modal-card is-hidden w-[95%] max-w-[390px] my-auto flex flex-col gap-3">
+      <div class="w-full flex items-center justify-between text-white px-1 gap-2">
+        <div>
+          <p id="picker-modal-title" class="text-[15.5px] font-bold tracking-tight">Elige una opción</p>
+          <p id="picker-modal-subtitle" class="text-[11.5px] text-white/80">Selecciona el número</p>
+        </div>
+        <button type="button" data-close-picker class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">Cerrar ✕</button>
+      </div>
+      <div id="picker-list" class="w-full flex flex-col gap-2.5"></div>
+      <button type="button" data-close-picker class="w-full mt-0.5 rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all">
+        <span>Cerrar y volver ↑</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL TRANSFERENCIAS BANCARIAS -->
+  <div
+    id="bank-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bank-modal-title"
+    class="modal-backdrop is-hidden fixed inset-0 z-50 flex items-center justify-center p-3 overflow-y-auto"
+  >
+    <div id="bank-modal-card" class="modal-card is-hidden w-[95%] max-w-[400px] my-auto flex flex-col items-center">
+
+      <!-- VISTA A: SELECTOR DE CUENTAS (SOLO SI HAY 2+) -->
+      <div id="bank-view-picker" class="bank-view hidden w-full flex flex-col gap-3">
+        <div class="w-full flex items-center justify-between text-white px-1 gap-2">
+          <div>
+            <p id="bank-modal-title" class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
+            <p class="text-[11.5px] text-white/80">Elige una cuenta para ver y copiar datos</p>
+          </div>
+          <button type="button" data-close-bank class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">Cerrar ✕</button>
+        </div>
+        <div id="bank-picker-list" class="w-full flex flex-col gap-3 max-h-[65dvh] overflow-y-auto no-scrollbar py-0.5"></div>
+        <button type="button" data-close-bank class="w-full mt-0.5 rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-2.5 text-[13px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all">
+          <span>Cerrar y volver ↑</span>
+        </button>
+      </div>
+
+      <!-- VISTA B: TARJETA 3D CON GIRO ÚNICO A DATOS COPIABLES -->
+      <div id="bank-view-card" class="bank-view view-hidden hidden w-full flex flex-col items-center">
+        <div class="w-full flex items-center justify-between text-white mb-3 px-0.5 gap-2">
+          <button id="btn-back-to-picker" type="button" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <span id="back-picker-label">Cuentas</span>
+          </button>
+          <div id="bank-single-header" class="min-w-0">
+            <p class="text-[15.5px] font-bold tracking-tight">Datos para transferir</p>
+            <p class="text-[11.5px] text-white/80">Toca un dato para copiar</p>
+          </div>
+          <p id="bank-multi-hint" class="hidden text-[11.5px] text-white/85 truncate">Toca un dato para copiar</p>
+          <button type="button" data-close-bank class="px-3 py-1.5 rounded-full bg-white hover:bg-[#F3F4F6] text-[#111827] text-xs font-bold shadow-md transition-colors shrink-0">Cerrar ✕</button>
+        </div>
+
+        <div class="flip-scene w-full">
+          <div id="bank-flip-inner" class="flip-card-inner" style="min-height: 264px;">
+            <div id="bank-card-front-slot" class="flip-face flip-face-front select-none"></div>
+            <div id="bank-card-back-slot" class="flip-face flip-face-back"></div>
+          </div>
+        </div>
+
+        <div class="w-full mt-3.5">
+          <button
+            id="btn-change-account"
+            type="button"
+            class="hidden w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          >
+            <span id="change-account-label">← Ver todas las cuentas</span>
+          </button>
+          <button
+            id="btn-close-single-bank"
+            type="button"
+            data-close-bank
+            class="w-full rounded-[16px] bg-white hover:bg-[#F3F4F6] text-[#111827] px-4 py-3 text-[13.5px] font-bold shadow-lg flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+          >
+            <span>Cerrar y volver ↑</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div
+    id="toast-saved"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-[#111827] text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none translate-y-2 whitespace-nowrap"
+  >
+    Listo
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURACIÓN LOCAL — ENTORNO INDEPENDIENTE (bienes-raices-go-vex)
+    // =========================================================================
+    const TARJETA_CONFIG = {
+      remoteConfig: {
+        enabled: true,
+        projectId: "bienes-raices-go-vex",
+        collection: "tarjetas",
+        slug: "prueba-wendy",
+        adminUid: "KQS0MZoxZfQDBSrdBXNLs8fJ3Dr1",
+      },
+
+      nombre: "Prueba Wendy Bienes Raíces",
+      puesto: "Asesoría Inmobiliaria · Morelia, Michoacán",
+      franjaNombre: "Prueba Wendy Bienes Raíces · Morelia",
+      reversoEtiqueta: "Bienes Raíces · Morelia",
+      footerText: "Prueba Wendy Bienes Raíces · Morelia, Michoacán",
+
+      logoFile: "prueba-wendy.webp",
+      logoInitials: "PW",
+      logoCircleBg: "#121A24",
+      logoRingColor: "#C8A045",
+      logoFullBleed: true,
+
+      botonPrincipal: {
+        tipo: "contacto",
+        texto: "Guardar contacto",
+        resenaUrl: "",
+      },
+
+      tema: {
+        themeColor: "#121A24",
+        heroStart: "#121A24",
+        heroEnd: "#070A0E",
+        heroGlow: "rgba(200, 160, 69, 0.24)",
+        brandAccent: "#9E741E",
+        brandTint: "#FAF3E4",
+        instagramBg: "#9E741E",
+        instagramHover: "#825F18",
+      },
+
+      contacto: {
+        nombre: "Prueba Wendy Bienes Raíces",
+        organizacion: "Prueba Wendy Bienes Raíces",
+        titulo: "Asesoría Inmobiliaria",
+        email: "",
+        fileName: "Prueba_Wendy_Bienes_Raices.vcf",
+        telefonos: [
+          { label: "Oficina / Prueba", phone: "524430000000", display: "443 000 0000" },
+        ],
+      },
+
+      ubicacion: {
+        activo: true,
+        ciudad: "Morelia, Michoacán",
+        texto: "Av. Acueducto (Placeholder) · Morelia, Mich.",
+        mapsUrl: "https://maps.google.com/?q=Morelia,+Michoacan,+Mexico",
+      },
+
+      horarios: {
+        activo: true,
+        zonaHoraria: "America/Mexico_City",
+        resumenCorto: "Lun – Sáb · 9:00 – 19:00",
+        // 0 = Domingo, 1 = Lunes ... 6 = Sábado (minutos desde 00:00)
+        semana: [
+          { dia: "Domingo", abierto: false, texto: "Cerrado" },
+          { dia: "Lunes", abierto: true, inicio: 540, fin: 1140, texto: "9:00 a 19:00" },
+          { dia: "Martes", abierto: true, inicio: 540, fin: 1140, texto: "9:00 a 19:00" },
+          { dia: "Miércoles", abierto: true, inicio: 540, fin: 1140, texto: "9:00 a 19:00" },
+          { dia: "Jueves", abierto: true, inicio: 540, fin: 1140, texto: "9:00 a 19:00" },
+          { dia: "Viernes", abierto: true, inicio: 540, fin: 1140, texto: "9:00 a 19:00" },
+          { dia: "Sábado", abierto: true, inicio: 540, fin: 900, texto: "9:00 a 15:00" },
+        ],
+      },
+
+      redes: {
+        whatsapp: "524430000000",
+        whatsapps: [
+          { label: "WhatsApp Asesoría", phone: "524430000000", display: "443 000 0000" },
+        ],
+        whatsappMensaje: "Hola, te contacto desde tu tarjeta digital de Prueba Wendy Bienes Raíces en Morelia.",
+        instagram: "https://www.instagram.com/pruebawendy.bienesraices/",
+        instagramHandle: "@pruebawendy.bienesraices",
+        facebook: "https://www.facebook.com/pruebawendybienesraices",
+        facebookNombre: "Prueba Wendy Bienes Raíces",
+        tiktok: "https://www.tiktok.com/@pruebawendy.bienesraices",
+        linkedin: "",
+        sitioWeb: "",
+      },
+
+      cuentas: [],
+    };
+
+    const BANK_PRESETS = {
+      nu: {
+        gradient: "linear-gradient(135deg, #9B2CE8 0%, #820AD1 52%, #4C057A 100%)",
+        headerBg: "#820AD1", stripeBg: "#4C057A",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#F3E8FF", badgeText: "#6B21A8", accent: "#820AD1", soft: "#F3E8FF",
+        border: "rgba(130, 10, 209, 0.55)", ring: "rgba(130, 10, 209, 0.15)", glow: "rgba(76, 5, 122, 0.62)",
+        brandMark: "Nu Bank", shortBadge: "Nu", dotColor: "#820AD1", pillBg: "#F3E8FF", pillBorder: "rgba(130, 10, 209, 0.15)", pillTitle: "#4C057A", pillSub: "#6B21A8",
+      },
+      bbva: {
+        gradient: "linear-gradient(135deg, #004481 0%, #002D5A 56%, #001B3A 100%)",
+        headerBg: "#002147", stripeBg: "#2DCCCD",
+        chipBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)",
+        badgeBg: "#EFF6FF", badgeText: "#004481", accent: "#004481", soft: "#EFF6FF",
+        border: "rgba(0, 68, 129, 0.55)", ring: "rgba(0, 68, 129, 0.15)", glow: "rgba(0, 45, 90, 0.52)",
+        brandMark: "BBVA", shortBadge: "BBVA", dotColor: "#004481", pillBg: "#EFF6FF", pillBorder: "rgba(0, 68, 129, 0.15)", pillTitle: "#002D5A", pillSub: "#004481",
+      },
+      azteca: {
+        gradient: "linear-gradient(135deg, #007D46 0%, #005430 56%, #00351D 100%)",
+        headerBg: "#005430", stripeBg: "#B11830",
+        chipBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)",
+        badgeBg: "#ECFDF5", badgeText: "#006B3F", accent: "#006B3F", soft: "#ECFDF5",
+        border: "rgba(0, 107, 63, 0.55)", ring: "rgba(0, 107, 63, 0.15)", glow: "rgba(0, 59, 32, 0.55)",
+        brandMark: "Banco Azteca", shortBadge: "Azteca", dotColor: "#006B3F", pillBg: "#ECFDF5", pillBorder: "rgba(0, 107, 63, 0.15)", pillTitle: "#005430", pillSub: "#006B3F",
+      },
+      banamex: {
+        gradient: "linear-gradient(135deg, #004E92 0%, #003160 56%, #001B3A 100%)",
+        headerBg: "#00447C", stripeBg: "#E01E26",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#EFF6FF", badgeText: "#00447C", accent: "#00447C", soft: "#EFF6FF",
+        border: "rgba(0, 68, 124, 0.55)", ring: "rgba(0, 68, 124, 0.15)", glow: "rgba(0, 27, 58, 0.55)",
+        brandMark: "Banamex", shortBadge: "Banamex", dotColor: "#00447C", pillBg: "#EFF6FF", pillBorder: "rgba(0, 68, 124, 0.15)", pillTitle: "#003160", pillSub: "#00447C",
+      },
+      bancoppel: {
+        gradient: "linear-gradient(135deg, #005AA9 0%, #003E78 56%, #00264C 100%)",
+        headerBg: "#003E78", stripeBg: "#FFCC00",
+        chipBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)",
+        badgeBg: "#EFF6FF", badgeText: "#004B8D", accent: "#005AA9", soft: "#EFF6FF",
+        border: "rgba(0, 90, 169, 0.55)", ring: "rgba(0, 90, 169, 0.15)", glow: "rgba(0, 38, 76, 0.52)",
+        brandMark: "BanCoppel", shortBadge: "BanCoppel", dotColor: "#005AA9", pillBg: "#EFF6FF", pillBorder: "rgba(0, 90, 169, 0.15)", pillTitle: "#003E78", pillSub: "#004B8D",
+      },
+      spin: {
+        gradient: "linear-gradient(135deg, #5B21B6 0%, #3B0764 56%, #1E0536 100%)",
+        headerBg: "#4C1D95", stripeBg: "#F59E0B",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#F5F3FF", badgeText: "#5B21B6", accent: "#5B21B6", soft: "#F5F3FF",
+        border: "rgba(91, 33, 182, 0.55)", ring: "rgba(91, 33, 182, 0.15)", glow: "rgba(59, 7, 100, 0.55)",
+        brandMark: "Spin by OXXO", shortBadge: "Spin", dotColor: "#5B21B6", pillBg: "#F5F3FF", pillBorder: "rgba(91, 33, 182, 0.15)", pillTitle: "#3B0764", pillSub: "#5B21B6",
+      },
+      mercadopago: {
+        gradient: "linear-gradient(135deg, #00AEEF 0%, #0082C3 56%, #004E7C 100%)",
+        headerBg: "#0069A3", stripeBg: "#FFE600",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#E0F2FE", badgeText: "#0369A1", accent: "#0284C7", soft: "#F0F9FF",
+        border: "rgba(2, 132, 199, 0.55)", ring: "rgba(2, 132, 199, 0.15)", glow: "rgba(0, 78, 124, 0.50)",
+        brandMark: "Mercado Pago", shortBadge: "MP", dotColor: "#009EE3", pillBg: "#F0F9FF", pillBorder: "rgba(2, 132, 199, 0.15)", pillTitle: "#0369A1", pillSub: "#0284C7",
+      },
+      banorte: {
+        gradient: "linear-gradient(135deg, #EB0029 0%, #B3001F 56%, #6E0013 100%)",
+        headerBg: "#99001A", stripeBg: "#FFFFFF",
+        chipBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)",
+        badgeBg: "#FEF2F2", badgeText: "#B91C1C", accent: "#C80023", soft: "#FEF2F2",
+        border: "rgba(200, 0, 35, 0.55)", ring: "rgba(200, 0, 35, 0.15)", glow: "rgba(110, 0, 19, 0.50)",
+        brandMark: "Banorte", shortBadge: "Banorte", dotColor: "#C80023", pillBg: "#FEF2F2", pillBorder: "rgba(200, 0, 35, 0.15)", pillTitle: "#99001A", pillSub: "#B91C1C",
+      },
+      santander: {
+        gradient: "linear-gradient(135deg, #EC0000 0%, #B80000 56%, #750000 100%)",
+        headerBg: "#9E0000", stripeBg: "#FFFFFF",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#FEF2F2", badgeText: "#B91C1C", accent: "#CC0000", soft: "#FEF2F2",
+        border: "rgba(204, 0, 0, 0.55)", ring: "rgba(204, 0, 0, 0.15)", glow: "rgba(117, 0, 0, 0.50)",
+        brandMark: "Santander", shortBadge: "Santander", dotColor: "#CC0000", pillBg: "#FEF2F2", pillBorder: "rgba(204, 0, 0, 0.15)", pillTitle: "#9E0000", pillSub: "#B91C1C",
+      },
+      hsbc: {
+        gradient: "linear-gradient(135deg, #DB0011 0%, #9E000C 56%, #5E0007 100%)",
+        headerBg: "#8A000B", stripeBg: "#FFFFFF",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#FEF2F2", badgeText: "#B91C1C", accent: "#B8000E", soft: "#FEF2F2",
+        border: "rgba(184, 0, 14, 0.55)", ring: "rgba(184, 0, 14, 0.15)", glow: "rgba(94, 0, 7, 0.50)",
+        brandMark: "HSBC", shortBadge: "HSBC", dotColor: "#B8000E", pillBg: "#FEF2F2", pillBorder: "rgba(184, 0, 14, 0.15)", pillTitle: "#8A000B", pillSub: "#B91C1C",
+      },
+      banregio: {
+        gradient: "linear-gradient(135deg, #F36F21 0%, #C7510C 56%, #7C2D12 100%)",
+        headerBg: "#B54708", stripeBg: "#FDE68A",
+        chipBg: "linear-gradient(135deg, #F3F4F6 0%, #D1D5DB 55%, #9CA3AF 100%)",
+        badgeBg: "#FFF7ED", badgeText: "#C2410C", accent: "#EA580C", soft: "#FFF7ED",
+        border: "rgba(234, 88, 12, 0.55)", ring: "rgba(234, 88, 12, 0.15)", glow: "rgba(124, 45, 18, 0.50)",
+        brandMark: "Banregio", shortBadge: "Banregio", dotColor: "#EA580C", pillBg: "#FFF7ED", pillBorder: "rgba(234, 88, 12, 0.15)", pillTitle: "#9A3412", pillSub: "#C2410C",
+      },
+      default: {
+        gradient: "linear-gradient(135deg, #334155 0%, #1E293B 56%, #0F172A 100%)",
+        headerBg: "#0F172A", stripeBg: "#94A3B8",
+        chipBg: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%)",
+        badgeBg: "#F1F5F9", badgeText: "#0F172A", accent: "#0F172A", soft: "#F1F5F9",
+        border: "rgba(15, 23, 42, 0.55)", ring: "rgba(15, 23, 42, 0.14)", glow: "rgba(15, 23, 42, 0.48)",
+        brandMark: "SPEI", shortBadge: "SPEI", dotColor: "#334155", pillBg: "#F8F9FA", pillBorder: "#E5E7EB", pillTitle: "#111827", pillSub: "#6B7280",
+      },
+    };
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function cleanStr(val, maxLen = 180) {
+      if (typeof val !== "string") return "";
+      return val.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLen);
+    }
+    function cleanDigits(val, maxLen = 18) {
+      if (typeof val !== "string" && typeof val !== "number") return "";
+      return String(val).replace(/\D/g, "").slice(0, maxLen);
+    }
+    function escapeVCard(val, maxLen = 120) {
+      return cleanStr(val, maxLen).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,");
+    }
+    function safeExternalUrl(raw, { allowMailto = false, allowTel = false } = {}) {
+      const s = cleanStr(raw, 600);
+      if (!s) return "";
+      const allowed = new Set(["https:"]);
+      if (allowMailto) allowed.add("mailto:");
+      if (allowTel) allowed.add("tel:");
+      try {
+        const parsed = new URL(s);
+        return allowed.has(parsed.protocol) ? parsed.href : "";
+      } catch (_) {
+        return "";
+      }
+    }
+    function safeAssetUrl(raw) {
+      const s = cleanStr(raw, 500);
+      if (!s) return "";
+      if (/^https:\/\//i.test(s)) return safeExternalUrl(s);
+      if (/^[a-zA-Z0-9._/-]+$/.test(s) && !s.includes("..") && !s.startsWith("//")) return s;
+      return "";
+    }
+    function safeColor(raw, fallback) {
+      const s = cleanStr(raw, 60);
+      if (/^#[0-9a-fA-F]{3,8}$/.test(s)) return s;
+      if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(\s*,\s*(0|1|0?\.\d+))?\s*\)$/.test(s)) return s;
+      return fallback;
+    }
+    function ensureLuminousRingColor(hex) {
+      if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return "#C8A045";
+      let r = parseInt(hex.slice(1, 3), 16) / 255;
+      let g = parseInt(hex.slice(3, 5), 16) / 255;
+      let b = parseInt(hex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+        else if (max === g) h = (b - r) / d + 2;
+        else h = (r - g) / d + 4;
+        h /= 6;
+      }
+      if (l < 0.58) l = 0.62;
+      if (s > 0.08 && s < 0.55) s = 0.58;
+      return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+    }
+    function formatDisplayPhone(raw) {
+      const d = cleanDigits(raw, 15);
+      const ten = d.length === 12 && d.startsWith("52") ? d.slice(2) : d;
+      if (ten.length === 10) return `${ten.slice(0, 3)} ${ten.slice(3, 6)} ${ten.slice(6)}`;
+      return ten || cleanStr(raw, 24);
+    }
+    function formatDisplayDigits(rawVal, kind) {
+      const d = cleanDigits(rawVal, 19);
+      if (kind === "clabe" && d.length === 18) {
+        return `${d.slice(0, 4)} ${d.slice(4, 8)} ${d.slice(8, 12)} ${d.slice(12, 16)} ${d.slice(16)}`;
+      }
+      if (d.length === 16) {
+        return `${d.slice(0, 4)} ${d.slice(4, 8)} ${d.slice(8, 12)} ${d.slice(12)}`;
+      }
+      return cleanStr(rawVal, 36);
+    }
+    function extractHandle(url, prefix = "@") {
+      try {
+        const u = new URL(url);
+        const seg = u.pathname.split("/").filter(Boolean)[0] || "";
+        if (!seg || seg === "profile.php" || seg === "share") return "";
+        return seg.startsWith("@") ? seg : `${prefix}${seg}`;
+      } catch (_) {
+        return "";
+      }
+    }
+    function getRequestedSlug(defaultSlug) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const fromUrl = (params.get("t") || params.get("id") || params.get("slug") || "").trim().toLowerCase();
+        if (/^[a-z0-9][a-z0-9-]{1,62}$/.test(fromUrl)) return fromUrl;
+      } catch (_) {}
+      return cleanStr(defaultSlug, 63).toLowerCase();
+    }
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (typeof text === "string") node.textContent = text;
+      return node;
+    }
+    function svgEl(tag, attrs = {}) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+      return node;
+    }
+
+    // =========================================================================
+    // ICONOS SVG
+    // =========================================================================
+    function buildIcon(kind, cls = "w-[18px] h-[18px] shrink-0") {
+      if (kind === "phone-fill") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" }));
+        return s;
+      }
+      if (kind === "phone") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" }));
+        return s;
+      }
+      if (kind === "whatsapp") {
+        const s = svgEl("svg", { class: `${cls} fill-current`, viewBox: "0 0 24 24", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z" }));
+        return s;
+      }
+      if (kind === "instagram") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        s.appendChild(svgEl("rect", { x: "2", y: "2", width: "20", height: "20", rx: "5", ry: "5" }));
+        s.appendChild(svgEl("path", { d: "M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" }));
+        s.appendChild(svgEl("line", { x1: "17.5", y1: "6.5", x2: "17.51", y2: "6.5" }));
+        return s;
+      }
+      if (kind === "facebook") {
+        const s = svgEl("svg", { class: `${cls} fill-current`, viewBox: "0 0 24 24", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z" }));
+        return s;
+      }
+      if (kind === "tiktok") {
+        const s = svgEl("svg", { class: `${cls} fill-current`, viewBox: "0 0 24 24", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" }));
+        return s;
+      }
+      if (kind === "linkedin") {
+        const s = svgEl("svg", { class: `${cls} fill-current`, viewBox: "0 0 24 24", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" }));
+        return s;
+      }
+      if (kind === "email") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" }));
+        s.appendChild(svgEl("polyline", { points: "22,6 12,13 2,6" }));
+        return s;
+      }
+      if (kind === "maps") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.1", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        s.appendChild(svgEl("path", { d: "M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" }));
+        s.appendChild(svgEl("circle", { cx: "12", cy: "10", r: "3" }));
+        return s;
+      }
+      if (kind === "web") {
+        const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+        s.appendChild(svgEl("circle", { cx: "12", cy: "12", r: "10" }));
+        s.appendChild(svgEl("line", { x1: "2", y1: "12", x2: "22", y2: "12" }));
+        s.appendChild(svgEl("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }));
+        return s;
+      }
+      const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+      s.appendChild(svgEl("path", { d: "M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" }));
+      s.appendChild(svgEl("circle", { cx: "8.5", cy: "7", r: "4" }));
+      s.appendChild(svgEl("line", { x1: "20", y1: "8", x2: "20", y2: "14" }));
+      s.appendChild(svgEl("line", { x1: "23", y1: "11", x2: "17", y2: "11" }));
+      return s;
+    }
+
+    function buildChevron(cls = "w-4 h-4") {
+      const s = svgEl("svg", { class: cls, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+      s.appendChild(svgEl("polyline", { points: "9 18 15 12 9 6" }));
+      return s;
+    }
+
+    function buildContactlessIcon() {
+      const s = svgEl("svg", { class: "w-7 h-7 text-white/85 shrink-0 mt-0.5", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": "1.9", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+      s.appendChild(svgEl("path", { d: "M8.5 16.5a5 5 0 0 1 0-9" }));
+      s.appendChild(svgEl("path", { d: "M12 19a9 9 0 0 1 0-14" }));
+      s.appendChild(svgEl("path", { d: "M15.5 21.5a13 13 0 0 1 0-19" }));
+      return s;
+    }
+
+    // =========================================================================
+    // LECTURA EN VIVO DESDE FIRESTORE (bienes-raices-go-vex / tarjetas/prueba-wendy)
+    // =========================================================================
+    async function loadRemoteConfig(baseConfig) {
+      const remote = baseConfig.remoteConfig;
+      if (!remote || !remote.enabled || !remote.projectId) return baseConfig;
+
+      const slug = getRequestedSlug(remote.slug);
+      if (!slug) return baseConfig;
+
+      const col = encodeURIComponent(remote.collection || "tarjetas");
+      const endpoint = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(remote.projectId)}/databases/(default)/documents/${col}/${encodeURIComponent(slug)}`;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
+
+      const fsVal = (field) => {
+        if (!field) return undefined;
+        if ("stringValue" in field) return field.stringValue;
+        if ("booleanValue" in field) return field.booleanValue;
+        if ("integerValue" in field) return Number(field.integerValue);
+        if ("doubleValue" in field) return Number(field.doubleValue);
+        if ("mapValue" in field) {
+          const out = {};
+          const f = field.mapValue.fields || {};
+          Object.keys(f).forEach((k) => { out[k] = fsVal(f[k]); });
+          return out;
+        }
+        if ("arrayValue" in field) {
+          return (field.arrayValue.values || []).map(fsVal);
+        }
+        return undefined;
+      };
+
+      try {
+        const res = await fetch(endpoint, { method: "GET", signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) return baseConfig;
+
+        const doc = await res.json();
+        if (!doc || !doc.fields) return baseConfig;
+
+        const d = fsVal({ mapValue: { fields: doc.fields } }) || {};
+
+        if (typeof d.nombre === "string" && d.nombre.trim()) {
+          baseConfig.nombre = cleanStr(d.nombre, 80);
+          baseConfig.contacto.nombre = baseConfig.nombre;
+        }
+        if (typeof d.puesto === "string") {
+          baseConfig.puesto = cleanStr(d.puesto, 110);
+          baseConfig.contacto.titulo = baseConfig.puesto;
+        }
+        if (typeof d.franjaNombre === "string" && d.franjaNombre.trim()) {
+          baseConfig.franjaNombre = cleanStr(d.franjaNombre, 80);
+        } else if (typeof d.nombre === "string" && d.nombre.trim()) {
+          baseConfig.franjaNombre = cleanStr(d.nombre, 80);
+        }
+        if (typeof d.reversoEtiqueta === "string" && d.reversoEtiqueta.trim()) {
+          baseConfig.reversoEtiqueta = cleanStr(d.reversoEtiqueta, 60);
+        }
+        if (typeof d.footerText === "string" && d.footerText.trim()) {
+          baseConfig.footerText = cleanStr(d.footerText, 100);
+        }
+        if (typeof d.logoUrl === "string" && d.logoUrl.trim()) {
+          baseConfig.logoFile = cleanStr(d.logoUrl, 500);
+        }
+
+        if (d.contacto && typeof d.contacto === "object") {
+          const ct = d.contacto;
+          if (typeof ct.nombre === "string" && ct.nombre.trim()) baseConfig.contacto.nombre = cleanStr(ct.nombre, 80);
+          if (typeof ct.organizacion === "string") baseConfig.contacto.organizacion = cleanStr(ct.organizacion, 90);
+          if (typeof ct.titulo === "string" && ct.titulo.trim()) baseConfig.contacto.titulo = cleanStr(ct.titulo, 80);
+          if (typeof ct.email === "string") baseConfig.contacto.email = cleanStr(ct.email, 120);
+          if (Array.isArray(ct.telefonos)) {
+            baseConfig.contacto.telefonos = ct.telefonos
+              .map((p, i) => {
+                const num = cleanDigits(p && p.phone, 15);
+                if (num.length < 8) return null;
+                return {
+                  label: cleanStr((p && p.label) || `Teléfono ${i + 1}`, 30),
+                  phone: num,
+                  display: cleanStr((p && p.display) || formatDisplayPhone(num), 24),
+                };
+              })
+              .filter(Boolean);
+          }
+        }
+
+        if (d.ubicacion && typeof d.ubicacion === "object") {
+          if (typeof d.ubicacion.activo === "boolean") baseConfig.ubicacion.activo = d.ubicacion.activo;
+          if (typeof d.ubicacion.ciudad === "string") baseConfig.ubicacion.ciudad = cleanStr(d.ubicacion.ciudad, 80);
+          if (typeof d.ubicacion.texto === "string") baseConfig.ubicacion.texto = cleanStr(d.ubicacion.texto, 80);
+          if (typeof d.ubicacion.mapsUrl === "string") baseConfig.ubicacion.mapsUrl = safeExternalUrl(d.ubicacion.mapsUrl);
+        }
+
+        if (d.redes && typeof d.redes === "object") {
+          const r = d.redes;
+          const remoteWas = Array.isArray(r.whatsapps)
+            ? r.whatsapps
+                .map((w, i) => {
+                  const p = cleanDigits(w && w.phone, 15);
+                  if (p.length < 8) return null;
+                  return {
+                    label: cleanStr((w && w.label) || `WhatsApp ${i + 1}`, 30),
+                    phone: p,
+                    display: cleanStr((w && w.display) || formatDisplayPhone(p), 24),
+                  };
+                })
+                .filter(Boolean)
+            : [];
+
+          if (remoteWas.length > 0) {
+            baseConfig.redes.whatsapps = remoteWas;
+            baseConfig.redes.whatsapp = remoteWas[0].phone;
+          } else if (typeof r.whatsapp === "string") {
+            const wa = cleanDigits(r.whatsapp, 15);
+            baseConfig.redes.whatsapps = wa.length >= 8 ? [{ label: "WhatsApp", phone: wa, display: formatDisplayPhone(wa) }] : [];
+            baseConfig.redes.whatsapp = wa;
+          }
+
+          if (typeof r.whatsappMensaje === "string") baseConfig.redes.whatsappMensaje = cleanStr(r.whatsappMensaje, 260);
+          if (r.instagram !== undefined) {
+            const ig = cleanStr(r.instagram, 200);
+            baseConfig.redes.instagram = ig ? safeExternalUrl(ig.startsWith("http") ? ig : `https://www.instagram.com/${ig.replace(/^@/, "")}/`) : "";
+            baseConfig.redes.instagramHandle = ig && !ig.startsWith("http") ? (ig.startsWith("@") ? ig : `@${ig}`) : extractHandle(baseConfig.redes.instagram, "@");
+          }
+          if (typeof r.instagramHandle === "string" && r.instagramHandle.trim()) {
+            baseConfig.redes.instagramHandle = cleanStr(r.instagramHandle, 40);
+          }
+          if (r.facebook !== undefined) {
+            baseConfig.redes.facebook = r.facebook ? safeExternalUrl(r.facebook) : "";
+          }
+          if (typeof r.facebookNombre === "string") {
+            baseConfig.redes.facebookNombre = cleanStr(r.facebookNombre, 40);
+          }
+          if (r.tiktok !== undefined) {
+            const tt = cleanStr(r.tiktok, 200);
+            baseConfig.redes.tiktok = tt ? safeExternalUrl(tt.startsWith("http") ? tt : `https://www.tiktok.com/@${tt.replace(/^@/, "")}`) : "";
+          }
+          if (r.linkedin !== undefined) {
+            const li = cleanStr(r.linkedin, 240);
+            baseConfig.redes.linkedin = li ? safeExternalUrl(li.startsWith("http") ? li : `https://www.linkedin.com/in/${li.replace(/^@/, "")}`) : "";
+          }
+          if (r.sitioWeb !== undefined) {
+            const wb = cleanStr(r.sitioWeb, 240);
+            baseConfig.redes.sitioWeb = wb ? safeExternalUrl(wb.startsWith("http") ? wb : `https://${wb}`) : "";
+          }
+        }
+
+        if (Array.isArray(d.cuentas)) {
+          baseConfig.cuentas = d.cuentas
+            .slice(0, 6)
+            .filter((a) => a && (a.clabe || a.titular || a.secondaryValue))
+            .map((a, i) => {
+              const bLower = (a.banco || "").toLowerCase();
+              const preset = bLower.includes("nu") ? "nu"
+                : bLower.includes("bbva") ? "bbva"
+                : bLower.includes("azteca") ? "azteca"
+                : bLower.includes("banamex") ? "banamex"
+                : bLower.includes("coppel") ? "bancoppel"
+                : bLower.includes("spin") ? "spin"
+                : bLower.includes("mercado") ? "mercadopago"
+                : bLower.includes("banorte") ? "banorte"
+                : bLower.includes("santander") ? "santander"
+                : bLower.includes("hsbc") ? "hsbc"
+                : bLower.includes("banregio") ? "banregio"
+                : "default";
+              return {
+                id: `acc-${i}`,
+                bankPreset: preset,
+                bankName: cleanStr(a.banco, 32),
+                tag: cleanStr(a.etiqueta, 20),
+                subtitle: "Transferencia · CLABE",
+                holder: cleanStr(a.titular, 60),
+                clabe: cleanStr(a.clabe, 36),
+                secondaryLabel: cleanStr(a.secondaryLabel, 30) || "Número de Cuenta",
+                secondaryValue: cleanStr(a.secondaryValue, 36),
+                rfc: cleanStr(a.rfc, 20).toUpperCase(),
+              };
+            });
+        }
+      } catch (_) {
+        clearTimeout(timeoutId);
+      }
+
+      return baseConfig;
+    }
+
+    // =========================================================================
+    // HORARIOS EN VIVO (America/Mexico_City)
+    // =========================================================================
+    function obtenerEstadoHorario(horariosCfg) {
+      const tz = (horariosCfg && horariosCfg.zonaHoraria) || "America/Mexico_City";
+      const now = new Date();
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: tz,
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+
+      const getPart = (type) => (parts.find((p) => p.type === type) || {}).value || "";
+      const dayIdx = dayMap[getPart("weekday")] ?? now.getDay();
+      const hh = parseInt(getPart("hour"), 10) % 24;
+      const mm = parseInt(getPart("minute"), 10) || 0;
+      const mins = hh * 60 + mm;
+
+      const semana = (horariosCfg && Array.isArray(horariosCfg.semana)) ? horariosCfg.semana : [];
+      const hoy = semana[dayIdx];
+      const abierto = Boolean(hoy && hoy.abierto && mins >= hoy.inicio && mins < hoy.fin);
+      const clockStr = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} h`;
+
+      return { abierto, dayIdx, hoy, clockStr };
+    }
+
+    // =========================================================================
+    // RENDER PRINCIPAL
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", async () => {
+      const cfg = await loadRemoteConfig(TARJETA_CONFIG);
+
+      let scrollRafId = null;
+      let userInteracted = false;
+      let nudgeTimer = null;
+      let isFlipped = false;
+
+      function cancelSmoothScroll() {
+        if (scrollRafId !== null) { cancelAnimationFrame(scrollRafId); scrollRafId = null; }
+      }
+      function markUserInteraction() { userInteracted = true; cancelSmoothScroll(); }
+      function smoothScrollTo(targetY, duration = 560) {
+        cancelSmoothScroll();
+        const startY = window.scrollY || window.pageYOffset || 0;
+        const goalY = Math.max(0, Math.round(targetY));
+        const distance = goalY - startY;
+        if (Math.abs(distance) < 2) return;
+        let startTime = null;
+        function step(now) {
+          if (startTime === null) startTime = now;
+          const t = Math.min((now - startTime) / duration, 1);
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          window.scrollTo(0, startY + distance * ease);
+          if (t < 1) scrollRafId = requestAnimationFrame(step);
+          else scrollRafId = null;
+        }
+        scrollRafId = requestAnimationFrame(step);
+      }
+      window.addEventListener("touchstart", markUserInteraction, { passive: true });
+      window.addEventListener("wheel", markUserInteraction, { passive: true });
+      window.addEventListener("pointerdown", markUserInteraction, { passive: true });
+
+      const toast = document.getElementById("toast-saved");
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = cleanStr(msg, 80);
+        toast.classList.remove("opacity-0", "translate-y-2");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add("opacity-0", "translate-y-2"), 2300);
+      }
+      function copyText(text, onSuccess, onError) {
+        let copiedSync = false;
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.cssText = "position:fixed;top:0;left:0;width:2em;height:2em;padding:0;border:none;outline:none;box-shadow:none;background:transparent;opacity:0.01;font-size:16px;pointer-events:none;z-index:-1;";
+          document.body.appendChild(ta);
+          const sel = window.getSelection ? window.getSelection() : null;
+          const prevRange = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+          ta.focus({ preventScroll: true });
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copiedSync = document.execCommand("copy");
+          if (sel) { sel.removeAllRanges(); if (prevRange) sel.addRange(prevRange); }
+          document.body.removeChild(ta);
+        } catch (_) { copiedSync = false; }
+        if (copiedSync) { if (onSuccess) onSuccess(); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => { if (onSuccess) onSuccess(); },
+            () => { if (onError) onError(); }
+          );
+        } else if (onError) onError();
+      }
+
+      // TEMA DINÁMICO (APROBADO EN QA DE COLORES)
+      const rootStyle = document.documentElement.style;
+      const t = cfg.tema || {};
+      const accentHex = safeColor(t.brandAccent, "#9E741E");
+      const heroStart = safeColor(t.heroStart, "#121A24");
+      const heroEnd = safeColor(t.heroEnd, "#070A0E");
+      rootStyle.setProperty("--hero-start", heroStart);
+      rootStyle.setProperty("--hero-end", heroEnd);
+      rootStyle.setProperty("--hero-glow", safeColor(t.heroGlow, "rgba(200, 160, 69, 0.24)"));
+      rootStyle.setProperty("--brand-accent", accentHex);
+      rootStyle.setProperty("--brand-tint", safeColor(t.brandTint, "#FAF3E4"));
+      rootStyle.setProperty("--hold-ring-color", safeColor(cfg.logoRingColor, ensureLuminousRingColor(accentHex)));
+      rootStyle.setProperty("--logo-bg", safeColor(cfg.logoCircleBg, "#121A24"));
+      rootStyle.setProperty("--logo-ring", safeColor(cfg.logoRingColor, "#C8A045"));
+
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", safeColor(t.themeColor || heroStart, "#121A24"));
+
+      // IDENTIDAD Y LOGO
+      const nombre = cleanStr(cfg.nombre, 80) || "Prueba Wendy Bienes Raíces";
+      const puesto = cleanStr(cfg.puesto, 110);
+      document.title = puesto ? `${nombre} | ${puesto}` : `${nombre} | Tarjeta Digital NFC`;
+      document.getElementById("card-name").textContent = nombre;
+      const roleEl = document.getElementById("card-role");
+      if (puesto) roleEl.textContent = puesto;
+      else roleEl.classList.add("hidden");
+
+      document.getElementById("front-strip-name").textContent = cleanStr(cfg.franjaNombre, 80) || nombre;
+      document.getElementById("back-card-role").textContent = cleanStr(cfg.reversoEtiqueta, 60) || puesto || nombre;
+      document.getElementById("footer-text").textContent = cleanStr(cfg.footerText, 100) || nombre;
+
+      const autoInitials = nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "PW";
+      const initials = cleanStr(cfg.logoInitials || autoInitials, 3);
+      ["logo-fallback", "front-logo-fallback", "back-logo-fallback", "admin-hold-fallback"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) node.textContent = initials;
+      });
+
+      const safeLogo = safeAssetUrl(cfg.logoFile);
+      if (safeLogo) {
+        const heroImg = document.getElementById("biz-logo");
+        const frontImg = document.getElementById("front-logo-img");
+        const backImg = document.getElementById("back-logo-img");
+        const holdImg = document.getElementById("admin-hold-img");
+        if (cfg.logoFullBleed) {
+          document.getElementById("logo-wrapper").classList.remove("p-[11px]");
+          document.getElementById("admin-hold-logo-circle").classList.remove("p-[11px]");
+          document.getElementById("back-logo-box").classList.remove("p-[10px]");
+          heroImg.className = "hidden w-full h-full object-cover rounded-full block pointer-events-none select-none";
+          holdImg.className = "hidden w-full h-full object-cover rounded-full block";
+          backImg.className = "hidden w-full h-full object-cover rounded-full block";
+        }
+        heroImg.addEventListener("load", () => {
+          document.getElementById("logo-fallback").classList.add("hidden");
+          heroImg.classList.remove("hidden");
+          document.getElementById("front-logo-fallback").classList.add("hidden");
+          frontImg.classList.remove("hidden");
+          document.getElementById("back-logo-fallback").classList.add("hidden");
+          backImg.classList.remove("hidden");
+          document.getElementById("admin-hold-fallback").classList.add("hidden");
+          holdImg.classList.remove("hidden");
+        });
+        [heroImg, frontImg, backImg, holdImg].forEach((img) => { img.alt = `Logo ${nombre}`; img.src = safeLogo; });
+      }
+
+      // ACCESO OCULTO AL PANEL ADMINISTRADOR (/admin.html?id=prueba-wendy)
+      const logoWrapper = document.getElementById("logo-wrapper");
+      const holdOverlay = document.getElementById("admin-hold-overlay");
+      const holdRingWrap = document.getElementById("admin-hold-ring-wrap");
+      const holdLabel = document.getElementById("admin-hold-label");
+
+      if (logoWrapper && holdOverlay && holdRingWrap && holdLabel) {
+        let intentTimer = null, lockTimer = null, navTimer = null;
+        let isPressing = false, isOverlayOpen = false, isLocked = false;
+        let startX = 0, startY = 0;
+
+        const positionHold = () => {
+          const rect = logoWrapper.getBoundingClientRect();
+          holdRingWrap.style.top = `${rect.top - 10}px`;
+          holdRingWrap.style.left = `${rect.left - 10}px`;
+          holdLabel.style.top = `${rect.bottom + 20}px`;
+        };
+        const cancelHold = () => {
+          if (isLocked) return;
+          isPressing = false;
+          clearTimeout(intentTimer); clearTimeout(lockTimer);
+          if (isOverlayOpen) {
+            isOverlayOpen = false;
+            holdOverlay.classList.remove("is-active", "is-holding", "is-completing");
+          }
+        };
+        const forceResetHold = () => {
+          isLocked = false; isPressing = false; isOverlayOpen = false;
+          clearTimeout(intentTimer); clearTimeout(lockTimer); clearTimeout(navTimer);
+          holdOverlay.classList.remove("is-active", "is-holding", "is-completing");
+          const circle = document.getElementById("admin-hold-circle");
+          if (circle) {
+            circle.style.transition = "none";
+            circle.style.strokeDashoffset = "";
+            void circle.offsetWidth;
+            circle.style.transition = "";
+          }
+          document.body.style.overflow = "";
+        };
+
+        logoWrapper.addEventListener("contextmenu", (e) => e.preventDefault());
+        logoWrapper.addEventListener("dragstart", (e) => e.preventDefault());
+        logoWrapper.addEventListener("pointerdown", (e) => {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (isLocked) return;
+          isPressing = true; startX = e.clientX; startY = e.clientY;
+          clearTimeout(intentTimer); clearTimeout(lockTimer); clearTimeout(navTimer);
+          intentTimer = setTimeout(() => {
+            if (!isPressing || isLocked) return;
+            positionHold();
+            isOverlayOpen = true;
+            holdOverlay.classList.add("is-active");
+            requestAnimationFrame(() => { if (isPressing && !isLocked) holdOverlay.classList.add("is-holding"); });
+            lockTimer = setTimeout(() => {
+              isLocked = true; isPressing = false;
+              holdOverlay.classList.remove("is-holding");
+              holdOverlay.classList.add("is-completing");
+              if (navigator.vibrate) { try { navigator.vibrate(30); } catch (_) {} }
+              const slug = getRequestedSlug(cfg.remoteConfig?.slug || "prueba-wendy");
+              navTimer = setTimeout(() => {
+                window.location.href = `/admin.html?id=${encodeURIComponent(slug)}`;
+              }, 260);
+            }, 1180);
+          }, 400);
+        });
+        logoWrapper.addEventListener("pointermove", (e) => {
+          if (!isPressing || isLocked) return;
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) cancelHold();
+        });
+        logoWrapper.addEventListener("pointerup", cancelHold);
+        logoWrapper.addEventListener("pointerleave", cancelHold);
+        logoWrapper.addEventListener("pointercancel", cancelHold);
+        window.addEventListener("pageshow", forceResetHold);
+        window.addEventListener("pagehide", forceResetHold);
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") forceResetHold(); });
+      }
+
+      // MODAL SELECTOR TELÉFONOS / WHATSAPP
+      const pickerBackdrop = document.getElementById("picker-modal-backdrop");
+      const pickerCard = document.getElementById("picker-modal-card");
+      const pickerList = document.getElementById("picker-list");
+      const pickerTitle = document.getElementById("picker-modal-title");
+      const pickerSubtitle = document.getElementById("picker-modal-subtitle");
+
+      function closePickerModal() {
+        pickerBackdrop.classList.add("is-hidden");
+        pickerCard.classList.add("is-hidden");
+        document.body.style.overflow = "";
+      }
+      function openPickerModal({ title, subtitle, items, isWhatsapp = false }) {
+        pickerTitle.textContent = title;
+        pickerSubtitle.textContent = subtitle;
+        pickerList.replaceChildren();
+        items.forEach((item) => {
+          const isLink = Boolean(item.href);
+          const card = el(isLink ? "a" : "button", "group relative overflow-hidden w-full rounded-[20px] p-4 bg-white hover:bg-[#F8F9FA] text-[#111827] shadow-lg flex items-center justify-between gap-3 active:scale-[0.98] transition-all duration-150 text-left");
+          if (isLink) {
+            card.setAttribute("href", item.href);
+            if (item.external !== false) { card.setAttribute("target", "_blank"); card.setAttribute("rel", "noopener noreferrer"); }
+          } else { card.setAttribute("type", "button"); }
+
+          const left = el("div", "flex items-center gap-3 min-w-0");
+          const iconBox = el("div", `w-11 h-11 rounded-full text-white flex items-center justify-center shrink-0 shadow-sm ${isWhatsapp ? "bg-[#15803D]" : "bg-[#0F172A]"}`);
+          iconBox.appendChild(buildIcon(isWhatsapp ? "whatsapp" : "phone", "w-5 h-5 shrink-0"));
+          const info = el("div", "min-w-0");
+          info.append(
+            el("p", "text-[14.5px] font-bold text-[#111827] leading-tight truncate", item.label),
+            el("p", "text-[12.5px] font-mono font-semibold text-[#6B7280] mt-0.5", item.display)
+          );
+          left.append(iconBox, info);
+
+          const cta = el("span", `shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11.5px] font-bold ${isWhatsapp ? "bg-[#ECFDF5] text-[#15803D]" : "bg-[#F1F5F9] text-[#0F172A]"}`);
+          cta.append(el("span", "", item.cta || "Abrir"), buildChevron("w-3.5 h-3.5"));
+
+          card.append(left, cta);
+          card.addEventListener("click", () => {
+            if (isLink) setTimeout(closePickerModal, 180);
+            else { closePickerModal(); if (item.onSelect) item.onSelect(); }
+          });
+          pickerList.appendChild(card);
+        });
+        pickerBackdrop.classList.remove("is-hidden");
+        pickerCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+      }
+      document.querySelectorAll("[data-close-picker]").forEach((b) => b.addEventListener("click", closePickerModal));
+      pickerBackdrop.addEventListener("click", (e) => { if (e.target === pickerBackdrop) closePickerModal(); });
+
+      // TELÉFONOS, WHATSAPP Y VCARD
+      const redes = cfg.redes || {};
+      const waOptions = Array.isArray(redes.whatsapps) && redes.whatsapps.length > 0
+        ? redes.whatsapps.filter((w) => cleanDigits(w.phone, 15).length >= 8)
+        : (cleanDigits(redes.whatsapp, 15).length >= 8
+          ? [{ label: "WhatsApp", phone: cleanDigits(redes.whatsapp, 15), display: formatDisplayPhone(redes.whatsapp) }]
+          : []);
+
+      const contactPhones = Array.isArray(cfg.contacto?.telefonos) && cfg.contacto.telefonos.length > 0
+        ? cfg.contacto.telefonos.filter((p) => cleanDigits(p.phone, 15).length >= 8)
+        : waOptions;
+
+      const waMsg = cleanStr(redes.whatsappMensaje, 260);
+      const buildWaUrl = (phone) => {
+        const base = `https://wa.me/${cleanDigits(phone, 15)}`;
+        return safeExternalUrl(waMsg ? `${base}?text=${encodeURIComponent(waMsg)}` : base);
+      };
+
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      function triggerSaveContact(phoneDigits, suffix = "") {
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
+        const c = cfg.contacto || {};
+        const mail = cleanStr(c.email, 120);
+        if (isIOS || (!phoneDigits && mail)) {
+          const displayName = suffix ? `${c.nombre || nombre} (${suffix})` : (c.nombre || nombre);
+          const lines = ["BEGIN:VCARD", "VERSION:3.0", `N:;${escapeVCard(displayName)};;;`, `FN:${escapeVCard(displayName)}`];
+          if (c.organizacion) lines.push(`ORG:${escapeVCard(c.organizacion)}`);
+          if (c.titulo || puesto) lines.push(`TITLE:${escapeVCard(c.titulo || puesto)}`);
+          if (phoneDigits) lines.push(`TEL;TYPE=CELL,VOICE:+${phoneDigits}`);
+          if (mail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) lines.push(`EMAIL:${escapeVCard(mail)}`);
+          if (redes.instagram) lines.push(`URL;TYPE=Instagram:${escapeVCard(redes.instagram, 240)}`);
+          if (redes.facebook) lines.push(`URL;TYPE=Facebook:${escapeVCard(redes.facebook, 240)}`);
+          lines.push("END:VCARD");
+
+          const baseFile = cleanStr(c.fileName || `${nombre}.vcf`, 60).replace(/\.vcf$/i, "").replace(/[^a-zA-Z0-9._-]/g, "_");
+          const fileName = suffix ? `${baseFile}_${suffix.replace(/[^a-zA-Z0-9._-]/g, "_")}.vcf` : `${baseFile}.vcf`;
+          const blob = new Blob([lines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url; a.download = fileName;
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 2500);
+          showToast("Abriendo ficha de contacto...");
+        } else if (phoneDigits) {
+          const dial = safeExternalUrl(`tel:+${phoneDigits}`, { allowTel: true });
+          if (dial) window.location.href = dial;
+        }
+      }
+
+      function handleSaveContact() {
+        if (contactPhones.length >= 2) {
+          openPickerModal({
+            title: "Elige un teléfono",
+            subtitle: "Selecciona cuál número quieres guardar",
+            items: contactPhones.map((opt, idx) => ({
+              label: opt.label || `Teléfono ${idx + 1}`,
+              display: opt.display || formatDisplayPhone(opt.phone),
+              cta: isIOS ? "Guardar" : "Llamar",
+              onSelect: () => triggerSaveContact(opt.phone, `Linea_${idx + 1}`),
+            })),
+          });
+        } else {
+          triggerSaveContact(contactPhones[0] ? contactPhones[0].phone : "");
+        }
+      }
+
+      // BOTÓN PRINCIPAL DEL HERO (#0F172A + texto blanco)
+      const heroCtaWrap = document.getElementById("hero-cta-wrap");
+      if (contactPhones.length > 0 || cleanStr(cfg.contacto?.email, 120)) {
+        const btn = el("button", "group relative overflow-hidden w-full min-h-[45px] px-4 py-2 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-[#FFFFFF] text-[13.5px] font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150");
+        btn.setAttribute("type", "button");
+        btn.append(
+          el("span", "pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"),
+          buildIcon("save-contact", "w-4 h-4 text-[#FFFFFF] shrink-0"),
+          el("span", "", "Guardar contacto")
+        );
+        btn.addEventListener("click", handleSaveContact);
+        heroCtaWrap.appendChild(btn);
+      } else {
+        heroCtaWrap.classList.add("hidden");
+      }
+
+      // FRENTE DE LA TARJETA 3D
+      const igUrl = safeExternalUrl(redes.instagram);
+      const fbUrl = safeExternalUrl(redes.facebook);
+      const ttUrl = safeExternalUrl(redes.tiktok);
+      const liUrl = safeExternalUrl(redes.linkedin);
+      const webUrl = safeExternalUrl(redes.sitioWeb);
+      const mapsUrl = safeExternalUrl(cfg.ubicacion?.mapsUrl);
+      const emailVal = cleanStr(cfg.contacto?.email, 120);
+      const igHandle = cleanStr(redes.instagramHandle, 40) || extractHandle(igUrl, "@") || "Instagram";
+      const fbLabel = cleanStr(redes.facebookNombre, 40) || nombre;
+
+      const frontList = document.getElementById("front-preview-list");
+      const previewRows = [];
+      if (contactPhones.length > 0) {
+        previewRows.push({
+          icon: "phone-fill",
+          color: "var(--brand-accent)",
+          text: contactPhones[0].display || formatDisplayPhone(contactPhones[0].phone),
+          cls: "text-[13px] min-[390px]:text-[14px] font-semibold tracking-tight whitespace-nowrap",
+        });
+      }
+      if (igUrl) {
+        previewRows.push({ icon: "instagram", color: safeColor(t.instagramBg, "#9E741E"), text: igHandle, cls: "text-[12.5px] min-[390px]:text-[13px] font-medium truncate" });
+      } else if (waOptions.length > 0) {
+        previewRows.push({ icon: "whatsapp", color: "#15803D", text: "WhatsApp directo", cls: "text-[12.5px] min-[390px]:text-[13px] font-medium truncate" });
+      }
+      if (cleanStr(cfg.ubicacion?.ciudad, 60)) {
+        previewRows.push({ icon: "maps", color: "var(--brand-accent)", text: cleanStr(cfg.ubicacion.ciudad, 60), cls: "text-[12.5px] min-[390px]:text-[13px] font-medium text-[#6B7280] truncate" });
+      } else if (fbUrl) {
+        previewRows.push({ icon: "facebook", color: "#1E4B7A", text: fbLabel, cls: "text-[12.5px] min-[390px]:text-[13px] font-medium truncate" });
+      }
+
+      previewRows.slice(0, 3).forEach((row) => {
+        const div = el("div", "flex items-center gap-2.5 min-w-0");
+        const ic = buildIcon(row.icon, "w-[17px] h-[17px] shrink-0");
+        ic.style.color = row.color;
+        div.append(ic, el("span", row.cls, row.text));
+        frontList.appendChild(div);
+      });
+
+      // CAJÓN BENTO DESPLEGABLE (REDES + TELÉFONO)
+      const bentoItems = [];
+      if (contactPhones.length > 0) {
+        bentoItems.push({
+          kind: "phone",
+          title: "Llamar ahora",
+          subtitle: contactPhones[0].display || formatDisplayPhone(contactPhones[0].phone),
+          bg: "var(--brand-tint)",
+          color: "var(--brand-accent)",
+          href: contactPhones.length === 1 ? safeExternalUrl(`tel:+${contactPhones[0].phone}`, { allowTel: true }) : "",
+          external: false,
+          onClick: contactPhones.length >= 2 ? () => openPickerModal({
+            title: "Elige un teléfono",
+            subtitle: "Selecciona el número para llamar",
+            items: contactPhones.map((p, i) => ({
+              label: p.label || `Teléfono ${i + 1}`,
+              display: p.display || formatDisplayPhone(p.phone),
+              href: safeExternalUrl(`tel:+${p.phone}`, { allowTel: true }),
+              external: false,
+              cta: "Llamar",
+            })).filter((x) => x.href),
+          }) : null,
+        });
+      }
+      if (waOptions.length > 0) {
+        bentoItems.push({
+          kind: "whatsapp",
+          title: "WhatsApp",
+          subtitle: waOptions.length >= 2 ? `${waOptions.length} números` : "Enviar mensaje",
+          bg: "#ECFDF5",
+          color: "#15803D",
+          href: waOptions.length === 1 ? buildWaUrl(waOptions[0].phone) : "",
+          onClick: waOptions.length >= 2 ? () => openPickerModal({
+            title: "Elige un WhatsApp",
+            subtitle: "Selecciona el número para enviar mensaje",
+            isWhatsapp: true,
+            items: waOptions.map((w, i) => ({
+              label: w.label || `WhatsApp ${i + 1}`,
+              display: w.display || formatDisplayPhone(w.phone),
+              href: buildWaUrl(w.phone),
+              cta: "Chatear",
+            })).filter((x) => x.href),
+          }) : null,
+        });
+      }
+      if (igUrl) {
+        bentoItems.push({ kind: "instagram", title: "Instagram", subtitle: igHandle, bg: "var(--brand-tint)", color: safeColor(t.instagramBg, "#9E741E"), href: igUrl });
+      }
+      if (fbUrl) {
+        bentoItems.push({ kind: "facebook", title: "Facebook", subtitle: fbLabel, bg: "#EBF2FA", color: "#1E4B7A", href: fbUrl });
+      }
+      if (ttUrl) {
+        bentoItems.push({ kind: "tiktok", title: "TikTok", subtitle: extractHandle(ttUrl, "@") || "Ver perfil", bg: "#F4F4F5", color: "#18181B", href: ttUrl });
+      }
+      if (liUrl) {
+        bentoItems.push({ kind: "linkedin", title: "LinkedIn", subtitle: "Ver perfil", bg: "#EFF6FF", color: "#0A66C2", href: liUrl });
+      }
+      if (emailVal && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        bentoItems.push({ kind: "email", title: "Correo", subtitle: emailVal, bg: "var(--brand-tint)", color: "var(--brand-accent)", href: safeExternalUrl(`mailto:${emailVal}`, { allowMailto: true }), external: false });
+      }
+      if (webUrl) {
+        bentoItems.push({ kind: "web", title: "Sitio web", subtitle: "Visitar página", bg: "#F1F5F9", color: "#0F172A", href: webUrl });
+      }
+
+      const actionsGrid = document.getElementById("actions-grid");
+      const flipCtaSection = document.getElementById("flip-cta-section");
+
+      if (bentoItems.length === 0) {
+        flipCtaSection.classList.add("hidden");
+      } else {
+        actionsGrid.className = bentoItems.length === 1 ? "pt-3 grid grid-cols-1 gap-3" : "pt-3 grid grid-cols-2 gap-3";
+        const isOddMulti = bentoItems.length > 1 && bentoItems.length % 2 === 1;
+
+        bentoItems.forEach((item, idx) => {
+          const isLastFullWidth = isOddMulti && idx === bentoItems.length - 1;
+          const isLink = Boolean(item.href);
+          const card = el(
+            isLink ? "a" : "button",
+            `bento-stagger group text-left bg-[#FFFFFF] border border-[#E5E7EB] rounded-[20px] p-4 shadow-card hover:shadow-cardHover active:scale-[0.97] flex flex-col justify-between min-h-[112px] ${isLastFullWidth ? "col-span-2" : ""}`
+          );
+          if (isLink) {
+            card.setAttribute("href", item.href);
+            if (item.external !== false) { card.setAttribute("target", "_blank"); card.setAttribute("rel", "noopener noreferrer"); }
+          } else {
+            card.setAttribute("type", "button");
+            if (item.onClick) card.addEventListener("click", item.onClick);
+          }
+
+          const top = el("div", "w-full flex items-center justify-between");
+          const icWrap = el("div", "w-[38px] h-[38px] rounded-full flex items-center justify-center shrink-0");
+          icWrap.style.backgroundColor = item.bg;
+          icWrap.style.color = item.color;
+          icWrap.appendChild(buildIcon(item.kind, "w-[18px] h-[18px] shrink-0"));
+          top.append(icWrap, buildChevron("w-4 h-4 text-[#6B7280] group-hover:translate-x-0.5 transition-all shrink-0"));
+
+          const bot = el("div", "mt-2.5 min-w-0");
+          bot.append(
+            el("h2", "text-[14.5px] font-semibold text-[#111827] leading-snug truncate", item.title),
+            el("p", "text-[11.5px] text-[#6B7280] truncate", item.subtitle)
+          );
+          card.append(top, bot);
+          actionsGrid.appendChild(card);
+        });
+      }
+
+      // GIRO 3D DE TARJETA + AUTO-SCROLL
+      const flipInner = document.getElementById("flip-inner");
+      const faceFront = document.getElementById("face-front");
+      const ctaBtn = document.getElementById("flip-cta-btn");
+      const ctaEyebrow = document.getElementById("cta-eyebrow");
+      const ctaLabel = document.getElementById("cta-label");
+      const ctaIconWrap = document.getElementById("cta-icon-wrap");
+      const actionsDrawer = document.getElementById("actions-drawer");
+      let scrollTimer = null;
+
+      const defaultCtaLabel = (igUrl || fbUrl || ttUrl || liUrl)
+        ? "Ver redes y llamar ahora"
+        : "Ver contacto directo";
+      ctaLabel.textContent = defaultCtaLabel;
+
+      function syncHeight() {
+        flipInner.style.minHeight = "";
+        const frontH = faceFront.offsetHeight || 226;
+        flipInner.style.minHeight = `${Math.max(frontH, 226)}px`;
+      }
+
+      function toggleFlip() {
+        if (bentoItems.length === 0) return;
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
+        clearTimeout(scrollTimer);
+        cancelSmoothScroll();
+        isFlipped = !isFlipped;
+        flipInner.classList.toggle("is-flipped", isFlipped);
+        actionsDrawer.classList.toggle("is-open", isFlipped);
+
+        if (isFlipped) {
+          ctaEyebrow.textContent = "Frente · Tarjeta";
+          ctaLabel.textContent = "Ver frente · Datos principales";
+          ctaIconWrap.classList.add("rotate-180");
+          scrollTimer = setTimeout(() => {
+            const scroller = document.scrollingElement || document.documentElement;
+            const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+            const maxScroll = scroller.scrollHeight - vh;
+            if (maxScroll > 0) smoothScrollTo(maxScroll, 560);
+          }, 420);
+        } else {
+          ctaEyebrow.textContent = "Reverso · Contacto directo";
+          ctaLabel.textContent = defaultCtaLabel;
+          ctaIconWrap.classList.remove("rotate-180");
+          smoothScrollTo(0, 560);
+        }
+      }
+
+      ctaBtn.addEventListener("click", toggleFlip);
+      flipInner.addEventListener("click", toggleFlip);
+
+      // BENTO INFERIOR: TRANSFERIR + UBICACIÓN + HORARIOS EN VIVO
+      const validAccounts = Array.isArray(cfg.cuentas)
+        ? cfg.cuentas.filter((acc) => acc && (cleanStr(acc.clabe, 40) || cleanStr(acc.secondaryValue, 40))).slice(0, 6)
+        : [];
+      const hasBank = validAccounts.length > 0;
+      const hasMaps = Boolean(cfg.ubicacion && cfg.ubicacion.activo === true && mapsUrl);
+      const hasHours = Boolean(cfg.horarios && cfg.horarios.activo === true);
+
+      const bottomBentoSection = document.getElementById("bottom-bento-section");
+      const bottomBentoGrid = document.getElementById("bottom-bento-grid");
+      const bankOpenBtn = document.getElementById("btn-open-bank-modal");
+      const bankInlineTitle = document.getElementById("bank-inline-title");
+      const bankCompactTitle = document.getElementById("bank-compact-title");
+      const bankCompactSubtitle = document.getElementById("bank-compact-subtitle");
+      const bankCardSubtitle = document.getElementById("bank-card-subtitle");
+      const bankPreviewWrap = document.getElementById("bank-preview-wrap");
+      const mapsCardBtn = document.getElementById("btn-open-maps-card");
+      const mapsInlineTitle = document.getElementById("maps-inline-title");
+      const mapsInlineSubtitle = document.getElementById("maps-inline-subtitle");
+      const mapsCompactTitle = document.getElementById("maps-compact-title");
+      const mapsCompactSubtitle = document.getElementById("maps-compact-subtitle");
+      const hoursOpenBtn = document.getElementById("btn-open-hours-modal");
+
+      const activeBottomCount = (hasBank ? 1 : 0) + (hasMaps ? 1 : 0) + (hasHours ? 1 : 0);
+      if (activeBottomCount > 0) {
+        bottomBentoSection.classList.remove("hidden");
+        bottomBentoGrid.className = activeBottomCount >= 2 ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3";
+      }
+
+      // Si hay 3 tarjetas abajo, la de transferencias ocupa el ancho completo arriba y Ubicación + Horarios van 2-col abajo
+      const bankFullRow = hasBank && (activeBottomCount === 1 || activeBottomCount === 3);
+      const pairMapsHours = hasMaps && hasHours;
+
+      if (hasMaps) {
+        mapsCardBtn.classList.remove("hidden");
+        mapsCardBtn.setAttribute("href", mapsUrl);
+        const mapsSub = cleanStr(cfg.ubicacion.texto || cfg.ubicacion.ciudad, 50) || "Morelia, Mich.";
+        mapsInlineSubtitle.textContent = mapsSub;
+        mapsCompactSubtitle.textContent = cleanStr(cfg.ubicacion.ciudad, 32) || "Morelia, Mich.";
+        if (pairMapsHours || (hasBank && !bankFullRow)) {
+          mapsInlineTitle.classList.add("hidden");
+          mapsCompactTitle.classList.remove("hidden");
+          mapsCardBtn.classList.add("min-h-[104px]");
+        }
+      }
+
+      // HORARIOS EN VIVO (America/Mexico_City)
+      const hoursBackdrop = document.getElementById("hours-modal-backdrop");
+      const hoursModalCard = document.getElementById("hours-modal-card");
+      const hoursWeekList = document.getElementById("hours-week-list");
+
+      function renderLiveHours() {
+        if (!hasHours) return;
+        const st = obtenerEstadoHorario(cfg.horarios);
+        const dotColor = st.abierto ? "#10B981" : "#9CA3AF";
+        const statusTxt = st.abierto ? "Abierto ahora" : "Cerrado ahora";
+        const subTxt = st.hoy ? `${st.hoy.dia}: ${st.hoy.texto}` : (cfg.horarios.resumenCorto || "Lun – Sáb");
+
+        ["hours-inline-dot", "hours-compact-dot", "hours-modal-dot"].forEach((id) => {
+          const d = document.getElementById(id);
+          if (d) d.style.backgroundColor = dotColor;
+        });
+        document.getElementById("hours-inline-status").textContent = statusTxt;
+        document.getElementById("hours-compact-status").textContent = st.abierto ? "Abierto" : "Cerrado";
+        document.getElementById("hours-inline-subtitle").textContent = subTxt;
+        document.getElementById("hours-compact-subtitle").textContent = cfg.horarios.resumenCorto || "Lun – Sáb";
+        document.getElementById("hours-modal-badge").textContent = statusTxt;
+        document.getElementById("hours-modal-clock").textContent = st.clockStr;
+
+        hoursWeekList.replaceChildren();
+        const ordenDias = [1, 2, 3, 4, 5, 6, 0];
+        ordenDias.forEach((idx) => {
+          const item = cfg.horarios.semana[idx];
+          if (!item) return;
+          const isToday = idx === st.dayIdx;
+          const li = el("li", `flex items-center justify-between px-2.5 py-1.5 rounded-xl ${isToday ? "bg-[#FAF3E4] font-semibold text-[#111827]" : "text-[#6B7280]"}`);
+          li.append(
+            el("span", "", isToday ? `${item.dia} (hoy)` : item.dia),
+            el("span", isToday ? "text-[#9E741E] font-mono text-[12px]" : "font-mono text-[12px]", item.texto)
+          );
+          hoursWeekList.appendChild(li);
+        });
+      }
+
+      if (hasHours) {
+        hoursOpenBtn.classList.remove("hidden");
+        if (pairMapsHours || (hasBank && !bankFullRow)) {
+          document.getElementById("hours-inline-title").classList.add("hidden");
+          document.getElementById("hours-compact-title").classList.remove("hidden");
+          hoursOpenBtn.classList.add("min-h-[104px]");
+        }
+        renderLiveHours();
+        setInterval(renderLiveHours, 60000);
+
+        const openHoursModal = () => {
+          renderLiveHours();
+          hoursBackdrop.classList.remove("is-hidden");
+          hoursModalCard.classList.remove("is-hidden");
+          document.body.style.overflow = "hidden";
+        };
+        const closeHoursModal = () => {
+          hoursBackdrop.classList.add("is-hidden");
+          hoursModalCard.classList.add("is-hidden");
+          document.body.style.overflow = "";
+        };
+        hoursOpenBtn.addEventListener("click", openHoursModal);
+        document.querySelectorAll("[data-close-hours]").forEach((b) => b.addEventListener("click", closeHoursModal));
+        hoursBackdrop.addEventListener("click", (e) => { if (e.target === hoursBackdrop) closeHoursModal(); });
+      }
+
+      // MODAL Y TARJETAS BANCARIAS (PRESETS OFICIALES)
+      const bankBackdrop = document.getElementById("bank-modal-backdrop");
+      const bankModalCard = document.getElementById("bank-modal-card");
+      const bankViewPicker = document.getElementById("bank-view-picker");
+      const bankPickerList = document.getElementById("bank-picker-list");
+      const bankViewCard = document.getElementById("bank-view-card");
+      const btnBackToPicker = document.getElementById("btn-back-to-picker");
+      const backPickerLabel = document.getElementById("back-picker-label");
+      const bankSingleHeader = document.getElementById("bank-single-header");
+      const bankMultiHint = document.getElementById("bank-multi-hint");
+      const btnChangeAccount = document.getElementById("btn-change-account");
+      const changeAccountLabel = document.getElementById("change-account-label");
+      const btnCloseSingleBank = document.getElementById("btn-close-single-bank");
+      const bankFlipInner = document.getElementById("bank-flip-inner");
+      const frontSlot = document.getElementById("bank-card-front-slot");
+      const backSlot = document.getElementById("bank-card-back-slot");
+
+      let viewTimer = null, autoFlipTimer = null, settleTimer = null;
+      const copiedTimers = new WeakMap();
+      const getBankPreset = (key) => BANK_PRESETS[key] || BANK_PRESETS.default;
+
+      function formatMaskedSub(acc) {
+        const secDigits = cleanDigits(acc.secondaryValue, 19);
+        if (secDigits.length === 16) return `${secDigits.slice(0, 4)} •••• •••• ${secDigits.slice(12)}`;
+        const clabeDigits = cleanDigits(acc.clabe, 18);
+        if (clabeDigits.length >= 4) return `CLABE •••• ${clabeDigits.slice(-4)}`;
+        if (secDigits.length >= 4) return `•••• ${secDigits.slice(-4)}`;
+        return "Ver CLABE";
+      }
+
+      function clearBankTimers() { clearTimeout(viewTimer); clearTimeout(autoFlipTimer); clearTimeout(settleTimer); }
+      function clearCopiedStates() {
+        backSlot.querySelectorAll(".copy-field-btn").forEach((b) => {
+          b.classList.remove("is-copied");
+          const p = b.querySelector(".copy-pill");
+          if (p) p.textContent = "Copiar";
+          clearTimeout(copiedTimers.get(b));
+        });
+      }
+      function flashCopied(btnEl) {
+        backSlot.querySelectorAll(".copy-field-btn").forEach((other) => {
+          if (other !== btnEl) {
+            other.classList.remove("is-copied");
+            const p = other.querySelector(".copy-pill");
+            if (p) p.textContent = "Copiar";
+          }
+        });
+        btnEl.classList.add("is-copied");
+        const pill = btnEl.querySelector(".copy-pill");
+        if (pill) pill.textContent = "✓ Copiado";
+        clearTimeout(copiedTimers.get(btnEl));
+        copiedTimers.set(btnEl, setTimeout(() => {
+          btnEl.classList.remove("is-copied");
+          if (pill) pill.textContent = "Copiar";
+        }, 1600));
+      }
+      function resetBankFlip() {
+        bankFlipInner.classList.remove("is-flipped", "flip-settled");
+        bankFlipInner.style.transition = "none";
+        void bankFlipInner.offsetWidth;
+        bankFlipInner.style.transition = "";
+        clearCopiedStates();
+      }
+
+      function buildCardFront(acc, preset) {
+        const card = el("div", "relative overflow-hidden min-h-[264px] h-full w-full rounded-[24px] p-5 text-white border border-white/15 flex flex-col justify-between");
+        card.style.background = preset.gradient;
+        card.style.boxShadow = `0 22px 50px -12px ${preset.glow}, 0 6px 16px -4px rgba(17, 24, 39, 0.28)`;
+        card.appendChild(el("div", "pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-white/15 blur-2xl"));
+        const stripe = el("div", "pointer-events-none absolute top-0 left-0 right-0 h-1.5 opacity-90");
+        stripe.style.background = `linear-gradient(to right, ${preset.stripeBg}, transparent)`;
+        card.append(stripe, el("div", "pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen"));
+
+        const topRow = el("div", "relative z-10 flex items-start justify-between gap-2");
+        const brandWrap = el("div", "");
+        brandWrap.appendChild(el("span", "text-[21px] font-extrabold tracking-tight leading-none block", cleanStr(acc.bankName, 32) || preset.brandMark));
+        const badgeText = [cleanStr(acc.tag, 20), "CLABE"].filter(Boolean).join(" · ");
+        brandWrap.appendChild(el("span", "inline-flex items-center mt-2 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[9.5px] font-bold uppercase tracking-[0.14em] text-white/95", badgeText));
+        topRow.append(brandWrap, buildContactlessIcon());
+        card.appendChild(topRow);
+
+        const midRow = el("div", "relative z-10 my-4 flex items-center gap-3.5");
+        const chip = el("div", "w-12 h-9 rounded-[7px] border border-white/40 shadow-inner flex items-center justify-center shrink-0");
+        chip.style.background = preset.chipBg;
+        const chipInner = el("div", "w-8 h-6 border border-[#374151]/45 rounded-[3px] grid grid-cols-2");
+        chipInner.append(el("div", "border-r border-[#374151]/45"), el("div", ""));
+        chip.appendChild(chipInner);
+        midRow.append(chip, el("p", "font-mono text-[15px] min-[390px]:text-[16.5px] tracking-[0.12em] text-white font-semibold whitespace-nowrap", formatMaskedSub(acc)));
+        card.appendChild(midRow);
+
+        const botRow = el("div", "relative z-10 flex items-end justify-between gap-2");
+        const holderWrap = el("div", "min-w-0");
+        holderWrap.append(
+          el("p", "text-[9.5px] uppercase tracking-[0.18em] text-white/70 font-semibold", "Titular de la cuenta"),
+          el("p", "text-[15.5px] min-[390px]:text-[16.5px] font-bold tracking-wide text-white mt-0.5 leading-tight truncate", (cleanStr(acc.holder, 60) || nombre).toUpperCase())
+        );
+        botRow.append(holderWrap, el("span", "shrink-0 text-[10px] font-extrabold uppercase tracking-[0.16em] text-white/95 border border-white/35 px-2 py-0.5 rounded", "SPEI"));
+        card.appendChild(botRow);
+        return card;
+      }
+
+      function buildCopyField({ label, displayValue, copyValue, toastLabel, preset, isMono }) {
+        const btn = el("button", "copy-field-btn rounded-2xl bg-[#F8F9FA] hover:bg-[#F1F5F9] border border-[#E5E7EB] px-3.5 py-2.5 block");
+        btn.setAttribute("type", "button");
+        btn.style.setProperty("--copy-accent", preset.accent);
+        btn.style.setProperty("--copy-soft", preset.soft);
+        btn.style.setProperty("--copy-border", preset.border);
+        btn.style.setProperty("--copy-ring", preset.ring);
+
+        const head = el("div", "flex items-center justify-between gap-2 mb-0.5");
+        head.appendChild(el("span", "text-[10px] uppercase tracking-wider font-bold text-[#6B7280]", label));
+        const pill = el("span", "copy-pill px-2.5 py-0.5 rounded-lg text-[10.5px] font-bold shrink-0", "Copiar");
+        pill.style.backgroundColor = preset.badgeBg;
+        pill.style.color = preset.badgeText;
+        head.appendChild(pill);
+        btn.append(head, el("p", isMono ? "text-[13px] min-[390px]:text-[14.2px] font-mono font-bold text-[#111827] tracking-wider leading-snug whitespace-nowrap" : "text-[13px] min-[390px]:text-[13.8px] font-bold text-[#111827] tracking-tight leading-snug", displayValue));
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          copyText(copyValue, () => { flashCopied(btn); showToast(toastLabel); }, () => showToast("Mantén presionado el dato para copiarlo"));
+        });
+        return btn;
+      }
+
+      function buildCardBack(acc, preset) {
+        const card = el("div", "min-h-[264px] h-full w-full rounded-[24px] bg-[#FFFFFF] border border-[#E5E7EB] overflow-hidden flex flex-col justify-between");
+        card.style.boxShadow = `0 22px 50px -12px ${preset.glow}, 0 6px 16px -4px rgba(17, 24, 39, 0.25)`;
+
+        const band = el("div", "w-full h-10 flex items-center justify-between px-4 gap-2 shrink-0");
+        band.style.backgroundColor = preset.headerBg;
+        band.style.borderBottom = `3px solid ${preset.stripeBg}`;
+        band.append(
+          el("span", "text-[10.5px] font-bold uppercase tracking-[0.14em] text-white/95 truncate", cleanStr(acc.bankName, 30) || preset.brandMark),
+          el("span", "text-[10px] font-bold uppercase tracking-wider text-white/90 shrink-0", cleanStr(acc.tag, 18) || "CLABE · SPEI")
+        );
+        card.appendChild(band);
+
+        const body = el("div", "p-3.5 flex-1 flex flex-col justify-between");
+        const list = el("div", "space-y-2.5");
+
+        const holderVal = cleanStr(acc.holder, 60) || nombre;
+        list.appendChild(buildCopyField({ label: "Titular de la cuenta", displayValue: holderVal, copyValue: holderVal, toastLabel: "¡Titular copiado!", preset, isMono: false }));
+
+        const clabeRaw = cleanStr(acc.clabe, 36);
+        if (clabeRaw) {
+          list.appendChild(buildCopyField({
+            label: "CLABE Interbancaria",
+            displayValue: formatDisplayDigits(clabeRaw, "clabe"),
+            copyValue: cleanDigits(clabeRaw, 18) || clabeRaw.replace(/\s+/g, ""),
+            toastLabel: "¡CLABE copiada!",
+            preset,
+            isMono: true,
+          }));
+        }
+
+        const secRaw = cleanStr(acc.secondaryValue, 36);
+        if (secRaw) {
+          list.appendChild(buildCopyField({
+            label: cleanStr(acc.secondaryLabel, 30) || "Número de Cuenta",
+            displayValue: formatDisplayDigits(secRaw, "card"),
+            copyValue: cleanDigits(secRaw, 19) || secRaw.replace(/\s+/g, ""),
+            toastLabel: "¡Dato copiado!",
+            preset,
+            isMono: true,
+          }));
+        }
+
+        const rfcRaw = cleanStr(acc.rfc, 20);
+        if (rfcRaw) {
+          list.appendChild(buildCopyField({ label: "RFC", displayValue: rfcRaw, copyValue: rfcRaw, toastLabel: "¡RFC copiado!", preset, isMono: true }));
+        }
+
+        body.append(list, el("p", "mt-2.5 text-center text-[10.5px] font-medium text-[#6B7280]", "Toca cualquier recuadro para copiarlo"));
+        card.appendChild(body);
+        return card;
+      }
+
+      function syncBankCardHeight() {
+        if (bankFlipInner.classList.contains("flip-settled")) { bankFlipInner.style.minHeight = ""; return; }
+        const f = frontSlot.firstElementChild, b = backSlot.firstElementChild;
+        bankFlipInner.style.minHeight = "0px";
+        const fH = f ? Math.ceil(f.getBoundingClientRect().height) : 264;
+        const bH = b ? Math.ceil(b.scrollHeight) : 264;
+        bankFlipInner.style.minHeight = `${Math.max(fH, bH, 264)}px`;
+      }
+
+      function showBankCardView(acc, immediate = false) {
+        clearBankTimers();
+        resetBankFlip();
+        const preset = getBankPreset(acc.bankPreset);
+        frontSlot.replaceChildren(buildCardFront(acc, preset));
+        backSlot.replaceChildren(buildCardBack(acc, preset));
+
+        const multiple = validAccounts.length >= 2;
+        btnBackToPicker.classList.toggle("hidden", !multiple);
+        bankMultiHint.classList.toggle("hidden", !multiple);
+        bankSingleHeader.classList.toggle("hidden", multiple);
+        btnChangeAccount.classList.toggle("hidden", !multiple);
+        btnCloseSingleBank.classList.toggle("hidden", multiple);
+        if (multiple) {
+          backPickerLabel.textContent = `${validAccounts.length} cuentas`;
+          changeAccountLabel.textContent = `← Ver las ${validAccounts.length} cuentas`;
+        }
+
+        const activate = () => {
+          bankViewPicker.classList.add("hidden");
+          bankViewCard.classList.remove("hidden");
+          syncBankCardHeight();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            bankViewCard.classList.remove("view-hidden");
+            syncBankCardHeight();
+            autoFlipTimer = setTimeout(() => {
+              bankFlipInner.classList.add("is-flipped");
+              settleTimer = setTimeout(() => {
+                bankFlipInner.classList.add("flip-settled");
+                bankFlipInner.style.minHeight = "";
+              }, 780);
+            }, 480);
+          }));
+        };
+        if (immediate) activate();
+        else { bankViewPicker.classList.add("view-hidden"); viewTimer = setTimeout(activate, 180); }
+      }
+
+      function showPickerView() {
+        clearBankTimers();
+        clearCopiedStates();
+        bankViewCard.classList.add("view-hidden");
+        viewTimer = setTimeout(() => {
+          bankViewCard.classList.add("hidden");
+          resetBankFlip();
+          bankViewPicker.classList.remove("hidden");
+          requestAnimationFrame(() => requestAnimationFrame(() => bankViewPicker.classList.remove("view-hidden")));
+        }, 180);
+      }
+
+      function openBankModal() {
+        if (validAccounts.length === 0) return;
+        userInteracted = true;
+        clearTimeout(nudgeTimer);
+        clearBankTimers();
+        cancelSmoothScroll();
+        resetBankFlip();
+        bankBackdrop.classList.remove("is-hidden");
+        bankModalCard.classList.remove("is-hidden");
+        document.body.style.overflow = "hidden";
+        if (validAccounts.length === 1) {
+          bankViewPicker.classList.add("hidden", "view-hidden");
+          showBankCardView(validAccounts[0], true);
+        } else {
+          bankViewCard.classList.add("hidden", "view-hidden");
+          bankViewPicker.classList.remove("hidden", "view-hidden");
+        }
+      }
+
+      function closeBankModal(scrollTop = false) {
+        clearBankTimers();
+        bankBackdrop.classList.add("is-hidden");
+        bankModalCard.classList.add("is-hidden");
+        document.body.style.overflow = "";
+        viewTimer = setTimeout(() => {
+          resetBankFlip();
+          bankViewCard.classList.add("hidden", "view-hidden");
+          bankViewPicker.classList.add("hidden", "view-hidden");
+        }, 260);
+        if (scrollTop) smoothScrollTo(0, 560);
+      }
+
+      if (hasBank) {
+        bankOpenBtn.classList.remove("hidden");
+        if (bankFullRow && activeBottomCount === 3) {
+          bankOpenBtn.classList.add("col-span-2");
+        } else if (!bankFullRow) {
+          bankInlineTitle.classList.add("hidden");
+          bankCompactTitle.classList.remove("hidden");
+          bankPreviewWrap.classList.add("hidden");
+          bankOpenBtn.classList.add("min-h-[104px]");
+          if (validAccounts.length === 1) {
+            const p = getBankPreset(validAccounts[0].bankPreset);
+            bankCompactSubtitle.textContent = cleanStr(validAccounts[0].bankName, 24) || p.brandMark;
+          } else {
+            bankCompactSubtitle.textContent = `${validAccounts.length} cuentas`;
+          }
+        }
+        if (validAccounts.length === 1) {
+          const acc = validAccounts[0];
+          const p = getBankPreset(acc.bankPreset);
+          const bName = cleanStr(acc.bankName, 26) || p.brandMark;
+          bankCardSubtitle.textContent = `${bName} · Ver CLABE`;
+
+          const pill = el("div", "rounded-[12px] px-3 py-2 flex items-center justify-between gap-2");
+          pill.style.backgroundColor = p.pillBg;
+          pill.style.border = `1px solid ${p.pillBorder}`;
+
+          const left = el("div", "flex items-center gap-2 min-w-0");
+          const dot = el("span", "w-2 h-2 rounded-full shrink-0");
+          dot.style.backgroundColor = p.dotColor;
+          const info = el("div", "min-w-0 leading-tight");
+          const t1 = el("span", "block text-[11.5px] font-bold truncate", bName);
+          t1.style.color = p.pillTitle;
+          const t2 = el("span", "block font-mono text-[10px] font-medium truncate", formatMaskedSub(acc));
+          t2.style.color = p.pillSub;
+          info.append(t1, t2);
+          left.append(dot, info);
+
+          const badge = el("span", "shrink-0 px-2.5 py-0.5 rounded-full bg-white text-[10px] font-bold", cleanStr(acc.tag, 14) || p.shortBadge);
+          badge.style.color = p.pillSub;
+          badge.style.border = `1px solid ${p.pillBorder}`;
+          pill.append(left, badge);
+          bankPreviewWrap.appendChild(pill);
+        } else {
+          bankCardSubtitle.textContent = "Elige una cuenta para ver CLABE";
+          const grid = el("div", "grid grid-cols-2 gap-2");
+          validAccounts.forEach((acc, idx) => {
+            const p = getBankPreset(acc.bankPreset);
+            const bName = cleanStr(acc.bankName, 24) || p.brandMark;
+            const chip = el("div", "rounded-[12px] px-2.5 py-1.5 flex items-center gap-2 min-w-0");
+            chip.style.backgroundColor = p.pillBg;
+            chip.style.border = `1px solid ${p.pillBorder}`;
+            const dot = el("span", "w-2 h-2 rounded-full shrink-0");
+            dot.style.backgroundColor = p.dotColor;
+            const info = el("div", "min-w-0 leading-tight");
+            const t1 = el("span", "block text-[11.5px] font-bold truncate", bName);
+            t1.style.color = p.pillTitle;
+            const t2 = el("span", "block text-[10px] font-medium truncate", cleanStr(acc.tag, 18) || formatMaskedSub(acc));
+            t2.style.color = p.pillSub;
+            info.append(t1, t2);
+            chip.append(dot, info);
+            grid.appendChild(chip);
+
+            const pBtn = el("button", "group relative overflow-hidden w-full min-h-[138px] rounded-[22px] p-[18px] text-left text-white border border-white/15 flex flex-col justify-between active:scale-[0.98] transition-transform duration-150");
+            pBtn.setAttribute("type", "button");
+            pBtn.style.background = p.gradient;
+            pBtn.style.boxShadow = `0 18px 40px -12px ${p.glow}`;
+            const stripe = el("div", "pointer-events-none absolute top-0 left-0 right-0 h-1.5 opacity-90");
+            stripe.style.background = `linear-gradient(to right, ${p.stripeBg}, transparent)`;
+            const sheen = el("div", "pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-sheen");
+            sheen.style.animationDelay = `${idx * 1.1}s`;
+            pBtn.append(stripe, sheen);
+
+            const pTop = el("div", "relative z-10 flex items-start justify-between gap-2");
+            pTop.appendChild(el("span", "inline-flex items-center bg-white text-[#111827] rounded-xl px-2.5 py-1.5 text-[13px] font-extrabold shadow-sm leading-none", bName));
+            if (acc.tag) pTop.appendChild(el("span", "shrink-0 px-2.5 py-1 rounded-full bg-white/20 border border-white/25 text-[9.5px] font-extrabold uppercase tracking-wider text-white", cleanStr(acc.tag, 18)));
+            pBtn.appendChild(pTop);
+
+            const pBot = el("div", "relative z-10 mt-4 flex items-end justify-between gap-2");
+            const pInfo = el("div", "min-w-0");
+            pInfo.append(
+              el("p", "text-[10px] uppercase tracking-[0.16em] text-white/75 font-semibold truncate", cleanStr(acc.holder, 34) || "Transferencia SPEI"),
+              el("p", "font-mono text-[13.5px] font-semibold tracking-[0.12em] text-white mt-0.5 whitespace-nowrap", formatMaskedSub(acc))
+            );
+            const cta = el("span", "shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/20 group-hover:bg-white/30 text-[11px] font-bold text-white transition-colors");
+            cta.append(el("span", "", "Ver datos"), buildChevron("w-3.5 h-3.5"));
+            pBot.append(pInfo, cta);
+            pBtn.appendChild(pBot);
+            pBtn.addEventListener("click", () => showBankCardView(acc, false));
+            bankPickerList.appendChild(pBtn);
+          });
+          bankPreviewWrap.appendChild(grid);
+        }
+
+        bankOpenBtn.addEventListener("click", openBankModal);
+        btnBackToPicker.addEventListener("click", showPickerView);
+        btnChangeAccount.addEventListener("click", showPickerView);
+        document.querySelectorAll("[data-close-bank]").forEach((b) => b.addEventListener("click", () => closeBankModal(true)));
+        bankBackdrop.addEventListener("click", (e) => { if (e.target === bankBackdrop) closeBankModal(false); });
+      }
+
+      function checkTransferVisibilityAndNudge() {
+        if (userInteracted || isFlipped || activeBottomCount === 0 || !bankBackdrop.classList.contains("is-hidden")) return;
+        const rect = bottomBentoSection.getBoundingClientRect();
+        const vh = Math.min(window.innerHeight || 0, window.visualViewport ? window.visualViewport.height : (window.innerHeight || 9999));
+        const overflowBottom = rect.bottom - (vh - 18);
+        if (overflowBottom > 8) {
+          const currentY = window.scrollY || window.pageYOffset || 0;
+          const scroller = document.scrollingElement || document.documentElement;
+          const maxScroll = Math.max(0, scroller.scrollHeight - vh);
+          const targetY = Math.min(currentY + overflowBottom, maxScroll);
+          if (targetY - currentY > 6) smoothScrollTo(targetY, 640);
+        }
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (!pickerBackdrop.classList.contains("is-hidden")) closePickerModal();
+          else if (!bankBackdrop.classList.contains("is-hidden")) closeBankModal(false);
+          else if (!hoursBackdrop.classList.contains("is-hidden")) {
+            hoursBackdrop.classList.add("is-hidden");
+            hoursModalCard.classList.add("is-hidden");
+            document.body.style.overflow = "";
+          }
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        syncHeight();
+        if (!bankViewCard.classList.contains("hidden")) syncBankCardHeight();
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { syncHeight(); });
+      }
+
+      setTimeout(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("app-ready");
+          syncHeight();
+          nudgeTimer = setTimeout(checkTransferVisibilityAndNudge, 1200);
+        });
+      }, 60);
+    });
+  </script>
+</body>
+</html>
