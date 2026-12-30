@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bienes Raíces Go-Vex | Panel Administrador</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23FFFFFF'/%3E%3Crect x='2.5' y='2.5' width='35' height='35' rx='3.5' fill='none' stroke='%230B0F19' stroke-width='2.8'/%3E%3Crect x='9' y='9' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Crect x='22' y='9' width='9' height='9' rx='1.2' fill='%239E741E'/%3E%3Crect x='9' y='22' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Ccircle cx='26.5' cy='26.5' r='4.5' fill='%230B0F19'/%3E%3C/svg%3E" />
+  <title>Go-Vex Panel | Administrar Tarjeta</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23FFFFFF'/%3E%3Crect x='2.5' y='2.5' width='35' height='35' rx='3.5' fill='none' stroke='%230B0F19' stroke-width='2.8'/%3E%3Crect x='9' y='9' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Crect x='22' y='9' width='9' height='9' rx='1.2' fill='%23F4A71B'/%3E%3Crect x='9' y='22' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Ccircle cx='26.5' cy='26.5' r='4.5' fill='%230B0F19'/%3E%3C/svg%3E" />
 
   <!-- Google Fonts: Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -66,21 +66,33 @@
     .inp:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
     .lbl { display: block; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 0.35rem; }
     .save-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+    /* Pastilla flotante delgada y estilizada (nunca tapa el header ni "Ver tarjeta") */
     #floatingToast {
-      position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; z-index: 90;
-      max-width: calc(100vw - 28px); transform: translate(-50%, -130%); opacity: 0; pointer-events: none;
-      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      z-index: 90;
+      max-width: calc(100vw - 32px);
+      transform: translate(-50%, -14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease;
     }
-    #floatingToast.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+    #floatingToast.is-visible {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Burbuja flotante superior -->
+  <!-- Pastilla estilizada única para notificaciones (delgada, debajo del header) -->
   <div id="floatingToast" role="status" aria-live="polite">
-    <div id="floatingToastInner" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold">
-      <span id="floatingToastDot" class="w-2 h-2 rounded-full shrink-0"></span>
-      <span id="floatingToastText" class="leading-snug"></span>
+    <div id="floatingToastInner" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-hairline shadow-[0_8px_24px_-8px_rgba(11,15,25,0.18)] backdrop-blur-md text-xs font-medium text-ink">
+      <span id="floatingToastDot" class="w-1.5 h-1.5 rounded-full shrink-0 bg-emerald-500"></span>
+      <span id="floatingToastText" class="leading-tight truncate max-w-[260px] sm:max-w-[380px]"></span>
     </div>
   </div>
 
@@ -91,18 +103,18 @@
           <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
             <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
             <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
-            <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#9E741E"/>
+            <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#F4A71B"/>
             <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
             <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
           </svg>
-          <div class="flex items-center gap-2">
-            <span class="font-semibold text-base tracking-tighter2 text-ink">Bienes Raíces Go-Vex</span>
+          <div class="flex items-center gap-2 whitespace-nowrap">
+            <span class="font-semibold text-base tracking-tighter2 text-ink">Go-Vex</span>
             <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
           </div>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
-          <a id="btnBackToSiteTop" href="/" class="inline-flex items-center justify-center gap-1.5 bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">
+          <a id="btnBackToSiteTop" href="/" class="inline-flex items-center justify-center gap-1.5 bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors whitespace-nowrap">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
             <span>Ver tarjeta</span>
           </a>
@@ -113,18 +125,16 @@
 
     <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-32 space-y-5">
 
-      <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
-
       <!-- VISTA 1: LOGIN -->
       <section id="loginView" class="max-w-md mx-auto pt-4 sm:pt-8">
         <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
           <div class="text-center space-y-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Administración de Tarjeta · bienesraices.go-vex.mx
+              Administración de Tarjeta
             </span>
             <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
-            <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta.</p>
+            <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta Go-Vex.</p>
           </div>
 
           <form id="loginForm" class="space-y-4">
@@ -157,7 +167,7 @@
           <div class="flex flex-col items-center text-center space-y-2">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
               <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
-              Seguridad · Bienes Raíces Go-Vex
+              Seguridad · Go-Vex
             </span>
             <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Crea tu contraseña</h1>
             <p id="resetEmailSubtitle" class="text-sm text-slateBody">Verificando tu enlace...</p>
@@ -216,7 +226,7 @@
             </div>
           </div>
 
-          <!-- Bloque exclusivo de Admin (UID KQS0MZoxZfQDBSrdBXNLs8fJ3Dr1): Dar de alta cliente -->
+          <!-- Bloque exclusivo de Admin: Dar de alta cliente -->
           <div id="adminAccessBox" class="hidden pt-4 border-t border-hairline space-y-2.5">
             <div class="flex flex-col sm:flex-row gap-2.5">
               <div class="flex-1">
@@ -227,7 +237,7 @@
                 <button id="btnSendAccess" type="button" class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap">Activar y enviar acceso</button>
               </div>
             </div>
-            <p class="text-[11.5px] text-slateBody">Crea su cuenta sin cerrar tu sesión de Admin, la vincula a esta tarjeta en Firestore y le envía el correo en español para que cree su contraseña.</p>
+            <p class="text-[11.5px] text-slateBody">Crea su cuenta sin cerrar tu sesión de Admin, la vincula a esta tarjeta y le envía el correo en español para crear su contraseña.</p>
           </div>
         </div>
 
@@ -454,29 +464,33 @@
     toggleBtn.addEventListener("touchstart", (e) => { e.preventDefault(); togglePasswordVisibility(); }, { passive: false });
     toggleBtn.addEventListener("click", (e) => { e.preventDefault(); togglePasswordVisibility(); });
 
-    function showBubble(msg, type = "info") {
-      const wrap = $("floatingToast"), inner = $("floatingToastInner"), dot = $("floatingToastDot"), txt = $("floatingToastText");
-      inner.className = "flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold";
-      if (type === "ok") { inner.classList.add("bg-ink/95", "border-white/10", "text-white"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-emerald-400"; }
-      else if (type === "err") { inner.classList.add("bg-rose-600/95", "border-rose-400/30", "text-white"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-white"; }
-      else { inner.classList.add("bg-white/95", "border-hairline", "text-ink"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-brand"; }
+    // Notificación única: pastilla delgada y estilizada (nunca tapa "Ver tarjeta")
+    function showToast(msg, type = "info") {
+      const wrap = $("floatingToast");
+      const inner = $("floatingToastInner");
+      const dot = $("floatingToastDot");
+      const txt = $("floatingToastText");
+
+      inner.className = "inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md text-xs font-medium shadow-[0_8px_24px_-8px_rgba(11,15,25,0.18)] border";
+      if (type === "ok") {
+        inner.classList.add("bg-white/95", "border-emerald-200", "text-ink");
+        dot.className = "w-1.5 h-1.5 rounded-full shrink-0 bg-emerald-500";
+      } else if (type === "err") {
+        inner.classList.add("bg-rose-50/95", "border-rose-200", "text-rose-700");
+        dot.className = "w-1.5 h-1.5 rounded-full shrink-0 bg-rose-500";
+      } else {
+        inner.classList.add("bg-white/95", "border-hairline", "text-slateBody");
+        dot.className = "w-1.5 h-1.5 rounded-full shrink-0 bg-brand";
+      }
       txt.textContent = msg;
       wrap.classList.add("is-visible");
       clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => wrap.classList.remove("is-visible"), 3400);
+      bubbleTimer = setTimeout(() => wrap.classList.remove("is-visible"), 2800);
     }
-    function showToast(msg, type = "info", { bubble = false } = {}) {
-      const el = $("toast");
-      el.className = "rounded-2xl px-4 py-3 text-sm font-medium border";
-      if (type === "ok") el.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
-      else if (type === "err") el.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
-      else el.classList.add("bg-iconTint", "border-blue-200", "text-brand");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      const rect = el.getBoundingClientRect();
-      if (bubble || rect.bottom < 72 || rect.top > window.innerHeight) showBubble(msg, type);
+    function hideToast() {
+      clearTimeout(bubbleTimer);
+      $("floatingToast").classList.remove("is-visible");
     }
-    function hideToast() { $("toast").classList.add("hidden"); }
 
     const formatPhoneForSave = (raw) => { const d = (raw || "").replace(/\D/g, ""); return d.length === 10 ? `52${d}` : d; };
     const formatPhoneForDisplay = (raw) => { const d = (raw || "").replace(/\D/g, ""); return d.length === 12 && d.startsWith("52") ? d.slice(2) : d; };
@@ -650,7 +664,7 @@
 
     async function loadTarjeta(tarjetaId) {
       const id = (tarjetaId || "").trim().toLowerCase();
-      if (!id) return showToast("Escribe el ID (slug) de la tarjeta.", "err", { bubble: true });
+      if (!id) return showToast("Escribe el ID de la tarjeta", "err");
       currentDocId = id;
       $("tarjetaIdInput").value = id;
       syncBackLinks(id);
@@ -664,13 +678,9 @@
           if (currentUser?.uid === ADMIN_UID) {
             currentOwnerUid = ADMIN_UID; currentOwnerEmail = "";
             fillFormFromData({}, def);
-            if (Object.keys(def).length > 0) {
-              showToast(`"${id}" aún no está en Firestore. Se precargaron sus datos — toca «Guardar cambios» para crearlo.`, "info", { bubble: true });
-            } else {
-              showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info", { bubble: true });
-            }
+            showToast(Object.keys(def).length > 0 ? "Datos precargados · guarda para crear" : "Tarjeta nueva · guarda para crear", "info");
           } else {
-            return showToast(`No se encontró la tarjeta "${id}".`, "err", { bubble: true });
+            return showToast(`No se encontró "${id}"`, "err");
           }
           return;
         }
@@ -678,24 +688,24 @@
         currentOwnerUid = d.ownerUid || "";
         currentOwnerEmail = d.ownerEmail || "";
         fillFormFromData(d, def);
-        showToast(`Tarjeta "${id}" cargada correctamente.`, "ok");
+        showToast(`Tarjeta "${id}" cargada`, "ok");
       } catch (err) {
         console.error(err);
-        showToast("Error al cargar la tarjeta. Revisa el ID o las reglas de Firestore.", "err", { bubble: true });
+        showToast("Error al cargar la tarjeta", "err");
       }
     }
 
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault(); hideToast(); $("btnLogin").disabled = true;
       try { await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value); }
-      catch (err) { console.error(err); showToast("Correo o contraseña incorrectos.", "err", { bubble: true }); }
+      catch (err) { console.error(err); showToast("Correo o contraseña incorrectos", "err"); }
       finally { $("btnLogin").disabled = false; }
     });
     $("btnForgot").addEventListener("click", async () => {
       const email = $("loginEmail").value.trim();
-      if (!email) return showToast("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».", "info", { bubble: true });
-      try { await sendPasswordResetEmail(auth, email); showToast("Listo. Revisa tu correo (y Spam) para crear una contraseña nueva.", "ok", { bubble: true }); }
-      catch (err) { console.error(err); showToast("No se pudo enviar el correo.", "err", { bubble: true }); }
+      if (!email) return showToast("Escribe tu correo arriba primero", "info");
+      try { await sendPasswordResetEmail(auth, email); showToast("Enlace enviado a tu correo", "ok"); }
+      catch (err) { console.error(err); showToast("No se pudo enviar el correo", "err"); }
     });
     $("btnLogout").addEventListener("click", () => signOut(auth));
     $("btnLoadTarjeta").addEventListener("click", () => loadTarjeta($("tarjetaIdInput").value));
@@ -707,25 +717,25 @@
 
       for (let i = 0; i < contactPhones.length; i++) {
         if (String(contactPhones[i].phone || "").replace(/\D/g, "").length !== 10)
-          return showToast(`Teléfono #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+          return showToast(`Teléfono #${i + 1} debe tener 10 dígitos`, "err");
       }
       for (let i = 0; i < whatsapps.length; i++) {
         if (String(whatsapps[i].phone || "").replace(/\D/g, "").length !== 10)
-          return showToast(`WhatsApp #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+          return showToast(`WhatsApp #${i + 1} debe tener 10 dígitos`, "err");
       }
       for (let i = 0; i < cuentas.length; i++) {
         const clabe = String(cuentas[i].clabe || "").replace(/\D/g, "");
-        if (clabe.length > 0 && clabe.length !== 18) return showToast(`Cuenta #${i + 1}: la CLABE debe tener 18 dígitos.`, "err", { bubble: true });
+        if (clabe.length > 0 && clabe.length !== 18) return showToast(`Cuenta #${i + 1}: CLABE de 18 dígitos`, "err");
         const sec = String(cuentas[i].secondaryValue || "").replace(/\D/g, "");
         const isCard = (cuentas[i].secondaryLabel || "").toLowerCase().includes("tarjeta");
         const exactSec = isCard ? 16 : 10;
-        if (sec.length > 0 && sec.length !== exactSec) return showToast(`Cuenta #${i + 1}: el número de ${isCard ? "tarjeta" : "cuenta"} debe tener ${exactSec} dígitos.`, "err", { bubble: true });
+        if (sec.length > 0 && sec.length !== exactSec) return showToast(`Cuenta #${i + 1}: ${isCard ? "tarjeta" : "cuenta"} de ${exactSec} dígitos`, "err");
       }
 
       const mapsUrlVal = $("ubicacionMaps").value.trim();
       if ($("ubicacionActivo").checked && !mapsUrlVal) {
         $("ubicacionActivo").checked = false;
-        return showToast("Agrega el link de Google Maps para activar «Cómo llegar».", "err", { bubble: true });
+        return showToast("Agrega el link de Google Maps", "err");
       }
 
       $("btnSave").disabled = true;
@@ -778,10 +788,10 @@
             ownerEmail: currentOwnerEmail || ($("ownerEmailInput")?.value.trim().toLowerCase() || "")
           });
         }
-        showToast("Cambios guardados. Toca «Ver tarjeta» para verlos en vivo.", "ok", { bubble: true });
+        showToast("Cambios guardados", "ok");
       } catch (err) {
         console.error(err);
-        showToast("No tienes permiso para editar esta tarjeta o hubo un error al guardar.", "err", { bubble: true });
+        showToast("Sin permisos o error al guardar", "err");
       } finally {
         $("btnSave").disabled = false;
       }
@@ -800,8 +810,8 @@
       if (!currentUser || currentUser.uid !== ADMIN_UID) return;
       const email = $("ownerEmailInput").value.trim().toLowerCase();
       const slug = ($("tarjetaIdInput").value || currentDocId || "").trim().toLowerCase();
-      if (!email || !email.includes("@")) return showToast("Escribe un correo válido del dueño.", "err", { bubble: true });
-      if (!slug) return showToast("Primero indica el ID de la tarjeta (slug).", "err", { bubble: true });
+      if (!email || !email.includes("@")) return showToast("Escribe un correo válido", "err");
+      if (!slug) return showToast("Indica el ID de la tarjeta", "err");
 
       const btn = $("btnSendAccess"); btn.disabled = true; hideToast();
       let secondaryApp = null, createdUid = "", alreadyExisted = false;
@@ -828,10 +838,10 @@
         currentOwnerEmail = email;
         if (createdUid) currentOwnerUid = createdUid;
         await sendPasswordResetEmail(auth, email);
-        showToast(alreadyExisted ? `Correo vinculado y enlace enviado a ${email}.` : `¡Listo! Cuenta creada y enlace enviado a ${email}.`, "ok", { bubble: true });
+        showToast(alreadyExisted ? "Acceso vinculado y correo enviado" : "Cuenta creada y acceso enviado", "ok");
       } catch (err) {
         console.error(err);
-        showToast("No se pudo activar el acceso. Revisa el correo o las reglas de Firestore.", "err", { bubble: true });
+        showToast("Error al activar el acceso", "err");
       } finally {
         if (secondaryApp) { try { await deleteApp(secondaryApp); } catch (_) {} }
         btn.disabled = false;
@@ -842,7 +852,7 @@
       $("loginView").classList.add("hidden"); $("editorView").classList.add("hidden"); $("btnLogout").classList.add("hidden"); $("resetView").classList.remove("hidden");
       try {
         resetEmailResolved = await verifyPasswordResetCode(auth, oobCode);
-        $("resetEmailSubtitle").textContent = `Para tu cuenta: ${resetEmailResolved}`;
+        $("resetEmailSubtitle").textContent = `Para tu cuenta Go-Vex: ${resetEmailResolved}`;
       } catch (_) {
         $("resetForm").classList.add("hidden"); $("resetEmailSubtitle").textContent = "Enlace no disponible"; $("resetErrorBox").classList.remove("hidden");
       }
@@ -851,11 +861,11 @@
     $("resetForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const p1 = $("newPassword").value, p2 = $("confirmPassword").value;
-      if (p1.length < 6) return showToast("La contraseña debe tener al menos 6 caracteres.", "err", { bubble: true });
-      if (p1 !== p2) return showToast("Las contraseñas no coinciden.", "err", { bubble: true });
+      if (p1.length < 6) return showToast("Mínimo 6 caracteres", "err");
+      if (p1 !== p2) return showToast("Las contraseñas no coinciden", "err");
       $("btnResetSubmit").disabled = true; hideToast();
       try { await confirmPasswordReset(auth, oobCode, p1); $("resetForm").classList.add("hidden"); $("resetSuccessBox").classList.remove("hidden"); }
-      catch (_) { showToast("El enlace expiró o hubo un error.", "err", { bubble: true }); }
+      catch (_) { showToast("El enlace expiró o hubo un error", "err"); }
       finally { $("btnResetSubmit").disabled = false; }
     });
     const exitResetToLogin = () => {

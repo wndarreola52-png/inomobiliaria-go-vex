@@ -530,128 +530,134 @@
 
       <!-- ================================================================= -->
       <!-- 5. BENTO INFERIOR: TRANSFERIR + UBICACIÓN Y HORARIOS EN VIVO      -->
+      <!--    Ubicación y Horarios se ocultan limpiamente al ver los datos   -->
       <!-- ================================================================= -->
-      <section id="bottom-bento-section" class="hidden reveal-item mt-3" style="transition-delay: 300ms;">
-        <div id="bottom-bento-grid" class="grid grid-cols-1 gap-3">
-
-          <!-- Tarjeta: Datos para transferir (se oculta si no hay cuentas) -->
-          <button
-            id="btn-open-bank-modal"
-            type="button"
-            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
-          >
-            <div class="w-full flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div
-                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
-                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
-                >
-                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="2" y1="10" x2="22" y2="10"></line>
-                  </svg>
-                </div>
-                <div id="bank-inline-title" class="min-w-0">
-                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Datos para transferir</h2>
-                  <p id="bank-card-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Ver CLABE y datos</p>
-                </div>
-              </div>
-
-              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
-                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
+      <section id="bottom-bento-section" class="hidden reveal-item mt-3 flex flex-col gap-3" style="transition-delay: 300ms;">
+        <!-- Tarjeta: Datos para transferir (se oculta si no hay cuentas) -->
+        <button
+          id="btn-open-bank-modal"
+          type="button"
+          class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+        >
+          <div class="w-full flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div
+                class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                style="background-color: var(--brand-tint); color: var(--brand-accent);"
+              >
+                <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
                 </svg>
-              </span>
-            </div>
-
-            <div id="bank-compact-title" class="hidden mt-2.5 min-w-0">
-              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Transferir</h2>
-              <p id="bank-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Ver CLABE</p>
-            </div>
-
-            <div id="bank-preview-wrap" class="mt-2.5"></div>
-          </button>
-
-          <!-- Tarjeta: Cómo llegar (Ubicación en Google Maps) -->
-          <a
-            id="btn-open-maps-card"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
-          >
-            <div class="w-full flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div
-                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
-                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
-                >
-                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
-                  </svg>
-                </div>
-                <div id="maps-inline-title" class="min-w-0">
-                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Ubicación</h2>
-                  <p id="maps-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Morelia, Michoacán</p>
-                </div>
               </div>
-
-              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
-                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </span>
+              <div id="bank-inline-title" class="min-w-0">
+                <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Datos para transferir</h2>
+                <p id="bank-card-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Ver CLABE y datos</p>
+              </div>
             </div>
 
-            <div id="maps-compact-title" class="hidden mt-2.5 min-w-0">
-              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Ubicación</h2>
-              <p id="maps-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Morelia, Mich.</p>
-            </div>
-          </a>
+            <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </div>
 
-          <!-- Tarjeta: Horarios en vivo (America/Mexico_City) -->
-          <button
-            id="btn-open-hours-modal"
-            type="button"
-            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
-          >
-            <div class="w-full flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div
-                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
-                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
-                >
-                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <polyline points="12 6 12 12 16 14"></polyline>
-                  </svg>
-                </div>
-                <div id="hours-inline-title" class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span id="hours-inline-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
-                    <h2 id="hours-inline-status" class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Horarios</h2>
+          <div id="bank-compact-title" class="hidden mt-2.5 min-w-0">
+            <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Transferir</h2>
+            <p id="bank-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Ver CLABE</p>
+          </div>
+
+          <div id="bank-preview-wrap" class="mt-2.5"></div>
+        </button>
+
+        <!-- Ubicación y Horarios (se ocultan al girar la tarjeta para ver los datos) -->
+        <div id="location-hours-drawer" class="drawer-collapse is-open">
+          <div class="drawer-collapse-inner">
+            <div id="bottom-bento-grid" class="grid grid-cols-1 gap-3">
+
+              <!-- Tarjeta: Cómo llegar (Ubicación en Google Maps) -->
+              <a
+                id="btn-open-maps-card"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+              >
+                <div class="w-full flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div
+                      class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                      style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                    >
+                      <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </div>
+                    <div id="maps-inline-title" class="min-w-0">
+                      <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Ubicación</h2>
+                      <p id="maps-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Morelia, Michoacán</p>
+                    </div>
                   </div>
-                  <p id="hours-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Lun – Sáb · 9:00 – 19:00</p>
+
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </span>
                 </div>
-              </div>
 
-              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
-                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </span>
+                <div id="maps-compact-title" class="hidden mt-2.5 min-w-0">
+                  <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Ubicación</h2>
+                  <p id="maps-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Morelia, Mich.</p>
+                </div>
+              </a>
+
+              <!-- Tarjeta: Horarios en vivo (America/Mexico_City) -->
+              <button
+                id="btn-open-hours-modal"
+                type="button"
+                class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+              >
+                <div class="w-full flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div
+                      class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                      style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                    >
+                      <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                      </svg>
+                    </div>
+                    <div id="hours-inline-title" class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span id="hours-inline-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                        <h2 id="hours-inline-status" class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Horarios</h2>
+                      </div>
+                      <p id="hours-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Lun – Sáb · 9:00 – 19:00</p>
+                    </div>
+                  </div>
+
+                  <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                    <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </span>
+                </div>
+
+                <div id="hours-compact-title" class="hidden mt-2.5 min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span id="hours-compact-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
+                    <h2 id="hours-compact-status" class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Horarios</h2>
+                  </div>
+                  <p id="hours-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Lun – Sáb</p>
+                </div>
+              </button>
+
             </div>
-
-            <div id="hours-compact-title" class="hidden mt-2.5 min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span id="hours-compact-dot" class="w-2 h-2 rounded-full bg-[#10B981] shrink-0"></span>
-                <h2 id="hours-compact-status" class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Horarios</h2>
-              </div>
-              <p id="hours-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Lun – Sáb</p>
-            </div>
-          </button>
-
+          </div>
         </div>
       </section>
 
@@ -1792,8 +1798,11 @@
       });
 
       // CAJÓN BENTO DESPLEGABLE (REDES + TELÉFONO)
+      // Si hay TikTok, "Llamar ahora" cede su lugar para formar un 2x2 exacto:
+      // WhatsApp -> Instagram -> Facebook -> TikTok (sin pastilla suelta abajo).
+      const hasTikTok = Boolean(ttUrl);
       const bentoItems = [];
-      if (contactPhones.length > 0) {
+      if (!hasTikTok && contactPhones.length > 0) {
         bentoItems.push({
           kind: "phone",
           title: "Llamar ahora",
@@ -1904,11 +1913,14 @@
       const ctaLabel = document.getElementById("cta-label");
       const ctaIconWrap = document.getElementById("cta-icon-wrap");
       const actionsDrawer = document.getElementById("actions-drawer");
+      const locationHoursDrawer = document.getElementById("location-hours-drawer");
       let scrollTimer = null;
 
-      const defaultCtaLabel = (igUrl || fbUrl || ttUrl || liUrl)
-        ? "Ver redes y llamar ahora"
-        : "Ver contacto directo";
+      const defaultCtaLabel = hasTikTok
+        ? "Ver redes y contacto"
+        : (igUrl || fbUrl || liUrl)
+          ? "Ver redes y llamar ahora"
+          : "Ver contacto directo";
       ctaLabel.textContent = defaultCtaLabel;
 
       function syncHeight() {
@@ -1926,6 +1938,9 @@
         isFlipped = !isFlipped;
         flipInner.classList.toggle("is-flipped", isFlipped);
         actionsDrawer.classList.toggle("is-open", isFlipped);
+        if (locationHoursDrawer) {
+          locationHoursDrawer.classList.toggle("is-open", !isFlipped);
+        }
 
         if (isFlipped) {
           ctaEyebrow.textContent = "Frente · Tarjeta";
@@ -1972,13 +1987,16 @@
       const hoursOpenBtn = document.getElementById("btn-open-hours-modal");
 
       const activeBottomCount = (hasBank ? 1 : 0) + (hasMaps ? 1 : 0) + (hasHours ? 1 : 0);
+      const locHoursCount = (hasMaps ? 1 : 0) + (hasHours ? 1 : 0);
       if (activeBottomCount > 0) {
         bottomBentoSection.classList.remove("hidden");
-        bottomBentoGrid.className = activeBottomCount >= 2 ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3";
       }
+      if (locationHoursDrawer) {
+        locationHoursDrawer.classList.toggle("hidden", locHoursCount === 0);
+      }
+      bottomBentoGrid.className = locHoursCount >= 2 ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3";
 
-      // Si hay 3 tarjetas abajo, la de transferencias ocupa el ancho completo arriba y Ubicación + Horarios van 2-col abajo
-      const bankFullRow = hasBank && (activeBottomCount === 1 || activeBottomCount === 3);
+      const bankFullRow = hasBank;
       const pairMapsHours = hasMaps && hasHours;
 
       if (hasMaps) {
@@ -1987,7 +2005,7 @@
         const mapsSub = cleanStr(cfg.ubicacion.texto || cfg.ubicacion.ciudad, 50) || "Morelia, Mich.";
         mapsInlineSubtitle.textContent = mapsSub;
         mapsCompactSubtitle.textContent = cleanStr(cfg.ubicacion.ciudad, 32) || "Morelia, Mich.";
-        if (pairMapsHours || (hasBank && !bankFullRow)) {
+        if (pairMapsHours) {
           mapsInlineTitle.classList.add("hidden");
           mapsCompactTitle.classList.remove("hidden");
           mapsCardBtn.classList.add("min-h-[104px]");
@@ -2034,7 +2052,7 @@
 
       if (hasHours) {
         hoursOpenBtn.classList.remove("hidden");
-        if (pairMapsHours || (hasBank && !bankFullRow)) {
+        if (pairMapsHours) {
           document.getElementById("hours-inline-title").classList.add("hidden");
           document.getElementById("hours-compact-title").classList.remove("hidden");
           hoursOpenBtn.classList.add("min-h-[104px]");
