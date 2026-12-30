@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bienes Raíces Go-Vex | Panel Administrador</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23FFFFFF'/%3E%3Crect x='2.5' y='2.5' width='35' height='35' rx='3.5' fill='none' stroke='%230B0F19' stroke-width='2.8'/%3E%3Crect x='9' y='9' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Crect x='22' y='9' width='9' height='9' rx='1.2' fill='%239E741E'/%3E%3Crect x='9' y='22' width='9' height='9' rx='1.2' fill='%230B0F19'/%3E%3Ccircle cx='26.5' cy='26.5' r='4.5' fill='%230B0F19'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0B0F19',
+            slateBody: '#475569',
+            surfaceLight: '#F8FAFC',
+            canvas: '#F6F8FB',
+            hairline: '#E2E8F0',
+            brand: '#2563EB',
+            brandLight: '#3B82F6',
+            iconTint: '#EFF6FF',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            tighter2: '-0.025em',
+          },
+          boxShadow: {
+            card: '0 12px 32px -8px rgba(11, 15, 25, 0.06), 0 2px 6px -1px rgba(11, 15, 25, 0.03)',
+            pill: '0 8px 22px -6px rgba(11, 15, 25, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background: #F6F8FB; color: #0B0F19; -webkit-tap-highlight-color: transparent; }
+    #admin-shell {
+      opacity: 0;
+      transform: scale(0.985) translateY(8px);
+      filter: blur(6px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .app-ready #admin-shell { opacity: 1; transform: none; filter: none; }
+    .inp {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.68rem 0.9rem;
+      color: #0B0F19;
+      font-size: 16px;
+      line-height: 1.4;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .inp:focus { outline: none; border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+    .lbl { display: block; font-size: 0.8rem; font-weight: 600; color: #475569; margin-bottom: 0.35rem; }
+    .save-bar { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+    #floatingToast {
+      position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; z-index: 90;
+      max-width: calc(100vw - 28px); transform: translate(-50%, -130%); opacity: 0; pointer-events: none;
+      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    }
+    #floatingToast.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Burbuja flotante superior -->
+  <div id="floatingToast" role="status" aria-live="polite">
+    <div id="floatingToastInner" class="flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold">
+      <span id="floatingToastDot" class="w-2 h-2 rounded-full shrink-0"></span>
+      <span id="floatingToastText" class="leading-snug"></span>
+    </div>
+  </div>
+
+  <div id="admin-shell" class="min-h-screen flex flex-col flex-1">
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <svg width="26" height="26" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="shrink-0">
+            <rect x="2.5" y="2.5" width="35" height="35" rx="3.5" stroke="#0B0F19" stroke-width="2.8"/>
+            <rect x="9" y="9" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+            <rect x="22" y="9" width="9" height="9" rx="1.2" fill="#9E741E"/>
+            <rect x="9" y="22" width="9" height="9" rx="1.2" fill="#0B0F19"/>
+            <circle cx="26.5" cy="26.5" r="4.5" fill="#0B0F19"/>
+          </svg>
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-base tracking-tighter2 text-ink">Bienes Raíces Go-Vex</span>
+            <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="btnBackToSiteTop" href="/" class="inline-flex items-center justify-center gap-1.5 bg-surfaceLight hover:bg-slate-200/70 text-ink border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+            <span>Ver tarjeta</span>
+          </a>
+          <button id="btnLogout" type="button" class="hidden inline-flex items-center justify-center bg-white hover:bg-rose-50 text-slateBody hover:text-rose-600 border border-hairline text-xs sm:text-sm font-medium px-3.5 min-h-[38px] rounded-full transition-colors">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-4 sm:px-6 py-8 pb-32 space-y-5">
+
+      <div id="toast" class="hidden rounded-2xl px-4 py-3 text-sm font-medium border"></div>
+
+      <!-- VISTA 1: LOGIN -->
+      <section id="loginView" class="max-w-md mx-auto pt-4 sm:pt-8">
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+          <div class="text-center space-y-1.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              Administración de Tarjeta · bienesraices.go-vex.mx
+            </span>
+            <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
+            <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta.</p>
+          </div>
+
+          <form id="loginForm" class="space-y-4">
+            <div>
+              <label class="lbl" for="loginEmail">Correo electrónico</label>
+              <input id="loginEmail" class="inp" type="email" required placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+            <div>
+              <label class="lbl" for="loginPassword">Contraseña</label>
+              <div class="relative">
+                <input id="loginPassword" class="inp pr-12" type="password" required placeholder="••••••••" autocomplete="current-password" />
+                <button id="togglePasswordBtn" type="button" tabindex="-1" aria-label="Mostrar contraseña" class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateBody hover:text-ink transition-colors select-none">
+                  <svg id="eyeOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                  <svg id="eyeClosedIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg>
+                </button>
+              </div>
+            </div>
+            <button id="btnLogin" type="submit" class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">Entrar al panel</button>
+          </form>
+
+          <div class="text-center pt-1">
+            <button id="btnForgot" type="button" class="text-sm font-medium text-brand hover:underline min-h-[36px] px-2">¿Olvidaste tu contraseña?</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 1.5: RESTABLECER CONTRASEÑA -->
+      <section id="resetView" class="hidden max-w-md mx-auto pt-4 sm:pt-8">
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col items-center text-center space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand"></span>
+              Seguridad · Bienes Raíces Go-Vex
+            </span>
+            <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Crea tu contraseña</h1>
+            <p id="resetEmailSubtitle" class="text-sm text-slateBody">Verificando tu enlace...</p>
+          </div>
+
+          <form id="resetForm" class="space-y-4">
+            <div>
+              <label class="lbl" for="newPassword">Nueva contraseña</label>
+              <div class="relative">
+                <input id="newPassword" class="inp pr-12" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+                <button id="toggleNewPwdBtn" type="button" tabindex="-1" aria-label="Mostrar contraseña" class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-slateBody hover:text-ink transition-colors select-none">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="lbl" for="confirmPassword">Confirmar contraseña</label>
+              <input id="confirmPassword" class="inp" type="password" required minlength="6" placeholder="Repite tu contraseña" autocomplete="new-password" />
+            </div>
+            <button id="btnResetSubmit" type="submit" class="w-full min-h-[48px] bg-ink hover:bg-slate-800 text-white text-sm font-semibold rounded-xl shadow-pill transition-colors disabled:opacity-50">Guardar contraseña</button>
+          </form>
+
+          <div id="resetSuccessBox" class="hidden text-center space-y-4 py-2">
+            <h2 class="text-lg font-bold text-ink">¡Contraseña lista!</h2>
+            <p class="text-sm text-slateBody">Ya puedes entrar al panel con tu correo y la contraseña que creaste.</p>
+            <button id="btnGoToLogin" type="button" class="w-full min-h-[48px] bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors">Ir a iniciar sesión</button>
+          </div>
+
+          <div id="resetErrorBox" class="hidden text-center space-y-3 py-2">
+            <p class="text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">Este enlace ya expiró o ya fue usado. Solicita un nuevo acceso o usa «¿Olvidaste tu contraseña?».</p>
+            <button id="btnBackToLoginFromErr" type="button" class="w-full min-h-[44px] bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold rounded-xl transition-colors">Volver a iniciar sesión</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 2: EDITOR DE TARJETA -->
+      <section id="editorView" class="hidden space-y-5">
+
+        <!-- Sesión y slug -->
+        <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-hairline">
+            <div class="min-w-0">
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slateBody">Sesión activa</p>
+              <p id="userEmailLabel" class="text-sm font-semibold text-ink truncate"></p>
+            </div>
+            <span id="roleBadge" class="inline-flex items-center px-3 py-1 rounded-full bg-iconTint text-brand text-xs font-semibold shrink-0"></span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="flex-1">
+              <label class="lbl" for="tarjetaIdInput">ID de la tarjeta (slug)</label>
+              <input id="tarjetaIdInput" class="inp font-mono" type="text" placeholder="prueba-wendy" autocapitalize="none" autocorrect="off" />
+            </div>
+            <div class="flex items-end">
+              <button id="btnLoadTarjeta" type="button" class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">Cargar</button>
+            </div>
+          </div>
+
+          <!-- Bloque exclusivo de Admin (UID KQS0MZoxZfQDBSrdBXNLs8fJ3Dr1): Dar de alta cliente -->
+          <div id="adminAccessBox" class="hidden pt-4 border-t border-hairline space-y-2.5">
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex-1">
+                <label class="lbl" for="ownerEmailInput">Correo del dueño (acceso cliente)</label>
+                <input id="ownerEmailInput" class="inp" type="email" placeholder="cliente@gmail.com" autocomplete="off" />
+              </div>
+              <div class="flex items-end">
+                <button id="btnSendAccess" type="button" class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap">Activar y enviar acceso</button>
+              </div>
+            </div>
+            <p class="text-[11.5px] text-slateBody">Crea su cuenta sin cerrar tu sesión de Admin, la vincula a esta tarjeta en Firestore y le envía el correo en español para que cree su contraseña.</p>
+          </div>
+        </div>
+
+        <form id="tarjetaForm" class="space-y-5">
+
+          <!-- 1. Nombre -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Nombre en la tarjeta</h2>
+            </div>
+
+            <div>
+              <label class="lbl" for="cardNombre">Nombre o marca</label>
+              <input id="cardNombre" class="inp" type="text" placeholder="Ej. Prueba Wendy Bienes Raíces" />
+            </div>
+          </div>
+
+          <!-- 2. Teléfonos (Llamar + Guardar contacto) -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Llamar y guardar contacto</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Teléfono(s)</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 actúa directo · con 2 o más muestra selector.</p>
+              </div>
+              <button id="btnAddContactPhone" type="button" class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">+ Agregar teléfono</button>
+            </div>
+            <div id="contactPhonesList" class="space-y-2.5"></div>
+            <p id="contactPhonesEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">No hay teléfonos agregados.</p>
+          </div>
+
+          <!-- 3. WhatsApp -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón verde</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">WhatsApp</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 abre el chat directo · con 2 o más muestra selector.</p>
+              </div>
+              <button id="btnAddWhatsapp" type="button" class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">+ Agregar WhatsApp</button>
+            </div>
+            <div id="whatsappsList" class="space-y-2.5"></div>
+            <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">No hay números de WhatsApp agregados.</p>
+          </div>
+
+          <!-- 4. Redes sociales -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Perfiles</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales</h2>
+              <p class="text-[11px] text-slateBody mt-0.5">Deja en blanco las que no uses; la tarjeta se acomoda sola sin dejar espacios vacíos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
+                <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tuusuario" />
+              </div>
+              <div>
+                <label class="lbl" for="redFacebook">Facebook (URL)</label>
+                <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tupagina" />
+              </div>
+              <div>
+                <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
+                <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tuusuario" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Cómo llegar (Google Maps) -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Ubicación (opcional)</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Cómo llegar</h2>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-semibold text-ink bg-surfaceLight border border-hairline px-3 min-h-[36px] rounded-full shrink-0">
+                <input id="ubicacionActivo" type="checkbox" class="h-4 w-4 accent-brand rounded" />
+                <span>Activo</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="lbl" for="ubicacionMaps">Link de Google Maps</label>
+                <input id="ubicacionMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
+              </div>
+              <div>
+                <label class="lbl" for="ubicacionTexto">Texto corto (opcional)</label>
+                <input id="ubicacionTexto" class="inp" type="text" placeholder="Ej. Col. Centro · Morelia" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Cuentas para transferencias -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">CLABE: <strong>18 dígitos exactos</strong> · Cuenta: <strong>10 dígitos</strong> · Tarjeta: <strong>16 dígitos</strong>.</p>
+              </div>
+              <button id="btnAddCuenta" type="button" class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">+ Agregar cuenta</button>
+            </div>
+            <div id="cuentasList" class="space-y-3"></div>
+            <p id="cuentasEmpty" class="text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-4 text-center">No hay cuentas agregadas todavía.</p>
+          </div>
+
+          <!-- Barra inferior fija -->
+          <div class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-hairline px-4 pt-3 save-bar">
+            <div class="max-w-3xl mx-auto flex items-center gap-2.5">
+              <a id="btnBackToSiteBottom" href="/" class="shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[48px] px-4 sm:px-5 rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-sm font-semibold transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                <span>Ver tarjeta</span>
+              </a>
+              <button id="btnSave" type="submit" class="flex-1 min-h-[48px] px-6 bg-brand hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-sm transition-colors disabled:opacity-50">Guardar cambios</button>
+            </div>
+          </div>
+
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+      createUserWithEmailAndPassword, signOut, sendPasswordResetEmail,
+      verifyPasswordResetCode, confirmPasswordReset
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, updateDoc, setDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // === CONFIGURACIÓN FIREBASE (ENTORNO INDEPENDIENTE WENDY) ===
+    const DOMAIN = "bienesraices.go-vex.mx";
+    const COLLECTION_NAME = "tarjetas";
+    const ADMIN_UID = "KQS0MZoxZfQDBSrdBXNLs8fJ3Dr1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB4rjRsCU3ykTaL2JNK7p5fCroJrFiE7PQ",
+      authDomain: "bienes-raices-go-vex.firebaseapp.com",
+      projectId: "bienes-raices-go-vex",
+      storageBucket: "bienes-raices-go-vex.firebasestorage.app",
+      messagingSenderId: "713000363562",
+      appId: "1:713000363562:web:dca870191971f69c3ac553",
+      measurementId: "G-S4PD5VFZ7T"
+    };
+
+    // Precarga de respaldo si el documento aún no existe en Firestore
+    const DEFAULTS_BY_SLUG = {
+      "prueba-wendy": {
+        nombre: "Prueba Wendy Bienes Raíces",
+        contacto: {
+          telefonos: [{ label: "Oficina / Prueba", phone: "524430000000" }]
+        },
+        ubicacion: {
+          activo: true,
+          mapsUrl: "https://maps.google.com/?q=Morelia,+Michoacan,+Mexico",
+          texto: "Av. Acueducto (Placeholder) · Morelia, Mich."
+        },
+        redes: {
+          whatsapp: "524430000000",
+          whatsapps: [{ label: "WhatsApp Asesoría", phone: "524430000000" }],
+          instagram: "https://www.instagram.com/pruebawendy.bienesraices/",
+          facebook: "https://www.facebook.com/pruebawendybienesraices",
+          tiktok: "https://www.tiktok.com/@pruebawendy.bienesraices"
+        },
+        cuentas: []
+      }
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    auth.languageCode = "es";
+    const db = getFirestore(app);
+
+    const urlParams = new URLSearchParams(location.search);
+    const actionMode = urlParams.get("mode");
+    const oobCode = urlParams.get("oobCode");
+    let resetEmailResolved = "";
+
+    let currentUser = null;
+    let currentDocId = (urlParams.get("id") || urlParams.get("t") || urlParams.get("slug") || "prueba-wendy").trim().toLowerCase();
+    let currentOwnerUid = "";
+    let currentOwnerEmail = "";
+    let cuentas = [];
+    let whatsapps = [];
+    let contactPhones = [];
+    let bubbleTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function syncBackLinks(slug) {
+      const cleanSlug = (slug || "").trim().toLowerCase();
+      const target = cleanSlug ? `/${encodeURIComponent(cleanSlug)}/` : "/";
+      $("btnBackToSiteTop").href = target;
+      $("btnBackToSiteBottom").href = target;
+    }
+    syncBackLinks(currentDocId);
+
+    setTimeout(() => {
+      renderContactPhones();
+      renderWhatsapps();
+      renderCuentas();
+      requestAnimationFrame(() => document.body.classList.add("app-ready"));
+    }, 40);
+
+    // Toggle contraseña login
+    const toggleBtn = $("togglePasswordBtn");
+    const pwdInput = $("loginPassword");
+    const togglePasswordVisibility = () => {
+      const start = pwdInput.selectionStart, end = pwdInput.selectionEnd;
+      const isHidden = pwdInput.type === "password";
+      pwdInput.type = isHidden ? "text" : "password";
+      $("eyeOpenIcon").classList.toggle("hidden", isHidden);
+      $("eyeClosedIcon").classList.toggle("hidden", !isHidden);
+      pwdInput.focus();
+      if (start !== null && end !== null) pwdInput.setSelectionRange(start, end);
+    };
+    toggleBtn.addEventListener("mousedown", (e) => e.preventDefault());
+    toggleBtn.addEventListener("touchstart", (e) => { e.preventDefault(); togglePasswordVisibility(); }, { passive: false });
+    toggleBtn.addEventListener("click", (e) => { e.preventDefault(); togglePasswordVisibility(); });
+
+    function showBubble(msg, type = "info") {
+      const wrap = $("floatingToast"), inner = $("floatingToastInner"), dot = $("floatingToastDot"), txt = $("floatingToastText");
+      inner.className = "flex items-center gap-2.5 px-4 py-2.5 rounded-full shadow-lg border backdrop-blur-md text-xs sm:text-sm font-semibold";
+      if (type === "ok") { inner.classList.add("bg-ink/95", "border-white/10", "text-white"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-emerald-400"; }
+      else if (type === "err") { inner.classList.add("bg-rose-600/95", "border-rose-400/30", "text-white"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-white"; }
+      else { inner.classList.add("bg-white/95", "border-hairline", "text-ink"); dot.className = "w-2 h-2 rounded-full shrink-0 bg-brand"; }
+      txt.textContent = msg;
+      wrap.classList.add("is-visible");
+      clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(() => wrap.classList.remove("is-visible"), 3400);
+    }
+    function showToast(msg, type = "info", { bubble = false } = {}) {
+      const el = $("toast");
+      el.className = "rounded-2xl px-4 py-3 text-sm font-medium border";
+      if (type === "ok") el.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+      else if (type === "err") el.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+      else el.classList.add("bg-iconTint", "border-blue-200", "text-brand");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      const rect = el.getBoundingClientRect();
+      if (bubble || rect.bottom < 72 || rect.top > window.innerHeight) showBubble(msg, type);
+    }
+    function hideToast() { $("toast").classList.add("hidden"); }
+
+    const formatPhoneForSave = (raw) => { const d = (raw || "").replace(/\D/g, ""); return d.length === 10 ? `52${d}` : d; };
+    const formatPhoneForDisplay = (raw) => { const d = (raw || "").replace(/\D/g, ""); return d.length === 12 && d.startsWith("52") ? d.slice(2) : d; };
+    const formatPhoneSpaced = (raw) => { const d = formatPhoneForDisplay(raw); return d.length === 10 ? `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}` : d; };
+
+    function updateDigitCounter(counterEl, len, exact) {
+      if (!counterEl) return;
+      if (len === 0) { counterEl.textContent = `0/${exact}`; counterEl.className = "text-[11px] font-mono font-semibold text-slateBody"; }
+      else if (len === exact) { counterEl.textContent = `${len}/${exact} ✓`; counterEl.className = "text-[11px] font-mono font-semibold text-emerald-600"; }
+      else { counterEl.textContent = `${len}/${exact}`; counterEl.className = "text-[11px] font-mono font-semibold text-rose-600"; }
+    }
+
+    function renderPhoneList({ arr, listId, emptyId, prefixLabel, placeholderLabel, onChange }) {
+      const list = $(listId);
+      if (!list) return;
+      list.textContent = "";
+      $(emptyId).classList.toggle("hidden", arr.length > 0);
+      arr.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-hairline bg-surfaceLight p-3.5 space-y-2.5";
+        const top = document.createElement("div");
+        top.className = "flex items-center justify-between";
+        const title = document.createElement("span"); title.className = "text-xs font-bold text-ink"; title.textContent = `${prefixLabel} #${idx + 1}`;
+        const del = document.createElement("button"); del.type = "button"; del.className = "text-xs font-semibold text-rose-600 hover:underline min-h-[30px] px-1"; del.textContent = "Eliminar";
+        del.addEventListener("click", () => { arr.splice(idx, 1); onChange(); });
+        top.append(title, del);
+
+        const row = document.createElement("div"); row.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+        const w1 = document.createElement("div");
+        const l1 = document.createElement("label"); l1.className = "lbl"; l1.textContent = "Etiqueta";
+        const i1 = document.createElement("input"); i1.className = "inp"; i1.type = "text"; i1.placeholder = placeholderLabel.replace("#", String(idx + 1)); i1.value = item.label || "";
+        i1.addEventListener("input", (e) => { arr[idx].label = e.target.value; });
+        w1.append(l1, i1);
+
+        const w2 = document.createElement("div");
+        const phHead = document.createElement("div"); phHead.className = "flex items-center justify-between gap-2 mb-1";
+        const l2 = document.createElement("label"); l2.className = "lbl mb-0"; l2.textContent = "10 dígitos exactos";
+        const cnt = document.createElement("span");
+        const phClean = formatPhoneForDisplay(item.phone || "").slice(0, 10);
+        arr[idx].phone = phClean;
+        updateDigitCounter(cnt, phClean.length, 10);
+        phHead.append(l2, cnt);
+        const i2 = document.createElement("input"); i2.className = "inp font-mono"; i2.type = "tel"; i2.inputMode = "numeric"; i2.maxLength = 10; i2.placeholder = "4430000000"; i2.value = phClean;
+        i2.addEventListener("input", (e) => {
+          const clean = e.target.value.replace(/\D/g, "").slice(0, 10);
+          e.target.value = clean; arr[idx].phone = clean; updateDigitCounter(cnt, clean.length, 10);
+        });
+        w2.append(phHead, i2);
+        row.append(w1, w2);
+        box.append(top, row);
+        list.append(box);
+      });
+    }
+
+    function renderContactPhones() { renderPhoneList({ arr: contactPhones, listId: "contactPhonesList", emptyId: "contactPhonesEmpty", prefixLabel: "Teléfono", placeholderLabel: "Ej. Teléfono # / Oficina", onChange: renderContactPhones }); }
+    function renderWhatsapps() { renderPhoneList({ arr: whatsapps, listId: "whatsappsList", emptyId: "whatsappsEmpty", prefixLabel: "WhatsApp", placeholderLabel: "Ej. WhatsApp # / Ventas", onChange: renderWhatsapps }); }
+    $("btnAddContactPhone").addEventListener("click", () => { contactPhones.push({ label: `Teléfono ${contactPhones.length + 1}`, phone: "" }); renderContactPhones(); });
+    $("btnAddWhatsapp").addEventListener("click", () => { whatsapps.push({ label: `WhatsApp ${whatsapps.length + 1}`, phone: "" }); renderWhatsapps(); });
+
+    function renderCuentas() {
+      const list = $("cuentasList");
+      list.textContent = "";
+      $("cuentasEmpty").classList.toggle("hidden", cuentas.length > 0);
+      cuentas.forEach((c, idx) => {
+        const box = document.createElement("div");
+        box.className = "rounded-xl border border-hairline bg-surfaceLight p-4 space-y-3";
+        const top = document.createElement("div"); top.className = "flex items-center justify-between";
+        const title = document.createElement("span"); title.className = "text-xs font-bold text-ink"; title.textContent = `Cuenta #${idx + 1}`;
+        const del = document.createElement("button"); del.type = "button"; del.className = "text-xs font-semibold text-rose-600 hover:underline min-h-[32px] px-1"; del.textContent = "Eliminar";
+        del.addEventListener("click", () => { cuentas.splice(idx, 1); renderCuentas(); });
+        top.append(title, del);
+
+        const mkInput = (labelText, key, placeholder, extraClass = "") => {
+          const wrap = document.createElement("div");
+          const lbl = document.createElement("label"); lbl.className = "lbl"; lbl.textContent = labelText;
+          const inp = document.createElement("input"); inp.className = `inp ${extraClass}`; inp.type = "text"; inp.placeholder = placeholder; inp.value = c[key] || "";
+          inp.addEventListener("input", (e) => { cuentas[idx][key] = e.target.value; });
+          wrap.append(lbl, inp);
+          return wrap;
+        };
+
+        const row = document.createElement("div"); row.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+        row.append(mkInput("Banco / App", "banco", "Ej. BBVA, Nu, Banamex, Mercado Pago"), mkInput("Etiqueta (opcional)", "etiqueta", "Ej. SPEI"));
+
+        const clabeWrap = document.createElement("div");
+        const clabeHead = document.createElement("div"); clabeHead.className = "flex items-center justify-between gap-2 mb-1";
+        const clabeLbl = document.createElement("label"); clabeLbl.className = "lbl mb-0"; clabeLbl.textContent = "CLABE interbancaria (18 dígitos exactos)";
+        const clabeCnt = document.createElement("span");
+        const clabeClean = String(c.clabe || "").replace(/\D/g, "").slice(0, 18);
+        cuentas[idx].clabe = clabeClean;
+        updateDigitCounter(clabeCnt, clabeClean.length, 18);
+        clabeHead.append(clabeLbl, clabeCnt);
+        const clabeInp = document.createElement("input"); clabeInp.className = "inp font-mono"; clabeInp.type = "text"; clabeInp.inputMode = "numeric"; clabeInp.maxLength = 18; clabeInp.placeholder = "18 dígitos"; clabeInp.value = clabeClean;
+        clabeInp.addEventListener("input", (e) => { const clean = e.target.value.replace(/\D/g, "").slice(0, 18); e.target.value = clean; cuentas[idx].clabe = clean; updateDigitCounter(clabeCnt, clean.length, 18); });
+        clabeWrap.append(clabeHead, clabeInp);
+
+        const secWrap = document.createElement("div"); secWrap.className = "space-y-1.5";
+        const isCard = (c.secondaryLabel || "").toLowerCase().includes("tarjeta") || String(c.secondaryValue || "").replace(/\D/g, "").length === 16;
+        const secType = isCard ? "tarjeta" : "cuenta";
+        const getSecExact = (t) => (t === "tarjeta" ? 16 : 10);
+        const secHead = document.createElement("div"); secHead.className = "flex items-center justify-between gap-2";
+        const secSel = document.createElement("select"); secSel.className = "text-xs font-semibold text-slateBody bg-white border border-hairline rounded-lg px-2 py-1 focus:outline-none focus:border-brand";
+        const op1 = document.createElement("option"); op1.value = "cuenta"; op1.textContent = "Número de Cuenta (10 dígitos)";
+        const op2 = document.createElement("option"); op2.value = "tarjeta"; op2.textContent = "Número de Tarjeta (16 dígitos)";
+        secSel.append(op1, op2); secSel.value = secType;
+        cuentas[idx].secondaryLabel = secType === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+        const secCnt = document.createElement("span");
+        let curExact = getSecExact(secType);
+        const secClean = String(c.secondaryValue || "").replace(/\D/g, "").slice(0, curExact);
+        cuentas[idx].secondaryValue = secClean;
+        updateDigitCounter(secCnt, secClean.length, curExact);
+        secHead.append(secSel, secCnt);
+        const secInp = document.createElement("input"); secInp.className = "inp font-mono"; secInp.type = "text"; secInp.inputMode = "numeric"; secInp.maxLength = curExact; secInp.placeholder = secType === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)"; secInp.value = secClean;
+        secSel.addEventListener("change", () => {
+          const t = secSel.value; curExact = getSecExact(t);
+          cuentas[idx].secondaryLabel = t === "tarjeta" ? "Número de Tarjeta" : "Número de Cuenta";
+          secInp.maxLength = curExact; secInp.placeholder = t === "tarjeta" ? "16 dígitos (opcional)" : "10 dígitos (opcional)";
+          const trimmed = secInp.value.replace(/\D/g, "").slice(0, curExact); secInp.value = trimmed; cuentas[idx].secondaryValue = trimmed; updateDigitCounter(secCnt, trimmed.length, curExact);
+        });
+        secInp.addEventListener("input", (e) => { const clean = e.target.value.replace(/\D/g, "").slice(0, curExact); e.target.value = clean; cuentas[idx].secondaryValue = clean; updateDigitCounter(secCnt, clean.length, curExact); });
+        secWrap.append(secHead, secInp);
+
+        box.append(top, row, mkInput("Titular", "titular", "Nombre completo"), clabeWrap, secWrap);
+        list.append(box);
+      });
+    }
+    $("btnAddCuenta").addEventListener("click", () => { cuentas.push({ banco: "", etiqueta: "", titular: "", clabe: "", secondaryLabel: "Número de Cuenta", secondaryValue: "" }); renderCuentas(); });
+
+    function fillFormFromData(d = {}, def = {}) {
+      const ctDoc = d.contacto || {}, ctDef = def.contacto || {};
+      const rdDoc = d.redes || {}, rdDef = def.redes || {};
+
+      $("cardNombre").value = d.nombre !== undefined ? d.nombre : (def.nombre || "");
+      if ($("ownerEmailInput")) $("ownerEmailInput").value = d.ownerEmail || "";
+
+      if (Array.isArray(ctDoc.telefonos)) {
+        contactPhones = ctDoc.telefonos.filter((p) => p && p.phone).map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatPhoneForDisplay(p.phone).slice(0, 10) }));
+      } else if (Array.isArray(ctDef.telefonos)) {
+        contactPhones = ctDef.telefonos.map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatPhoneForDisplay(p.phone).slice(0, 10) }));
+      } else {
+        contactPhones = [];
+      }
+      renderContactPhones();
+
+      if (Array.isArray(rdDoc.whatsapps)) {
+        whatsapps = rdDoc.whatsapps.filter((w) => w && w.phone).map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatPhoneForDisplay(w.phone).slice(0, 10) }));
+      } else if (rdDoc.whatsapp && String(rdDoc.whatsapp).trim()) {
+        whatsapps = [{ label: "WhatsApp 1", phone: formatPhoneForDisplay(rdDoc.whatsapp).slice(0, 10) }];
+      } else if (Array.isArray(rdDef.whatsapps)) {
+        whatsapps = rdDef.whatsapps.map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatPhoneForDisplay(w.phone).slice(0, 10) }));
+      } else {
+        whatsapps = [];
+      }
+      renderWhatsapps();
+
+      $("redInstagram").value = rdDoc.instagram !== undefined ? rdDoc.instagram : (rdDef.instagram || "");
+      $("redFacebook").value = rdDoc.facebook !== undefined ? rdDoc.facebook : (rdDef.facebook || "");
+      $("redTiktok").value = rdDoc.tiktok !== undefined ? rdDoc.tiktok : (rdDef.tiktok || "");
+
+      const ubDoc = d.ubicacion || {}, ubDef = def.ubicacion || {};
+      const mapsVal = ubDoc.mapsUrl !== undefined ? ubDoc.mapsUrl : (ubDef.mapsUrl || "");
+      $("ubicacionMaps").value = mapsVal;
+      $("ubicacionTexto").value = ubDoc.texto !== undefined ? ubDoc.texto : (ubDef.texto || "");
+      const rawUbActivo = ubDoc.activo !== undefined ? ubDoc.activo === true : ubDef.activo === true;
+      $("ubicacionActivo").checked = rawUbActivo && Boolean(mapsVal.trim());
+
+      const srcCuentas = Array.isArray(d.cuentas) ? d.cuentas : (Array.isArray(def.cuentas) ? def.cuentas : []);
+      cuentas = srcCuentas.map((c) => ({ ...c }));
+      renderCuentas();
+    }
+
+    async function loadTarjeta(tarjetaId) {
+      const id = (tarjetaId || "").trim().toLowerCase();
+      if (!id) return showToast("Escribe el ID (slug) de la tarjeta.", "err", { bubble: true });
+      currentDocId = id;
+      $("tarjetaIdInput").value = id;
+      syncBackLinks(id);
+      hideToast();
+
+      const def = DEFAULTS_BY_SLUG[id] || {};
+
+      try {
+        const snap = await getDoc(doc(db, COLLECTION_NAME, id));
+        if (!snap.exists()) {
+          if (currentUser?.uid === ADMIN_UID) {
+            currentOwnerUid = ADMIN_UID; currentOwnerEmail = "";
+            fillFormFromData({}, def);
+            if (Object.keys(def).length > 0) {
+              showToast(`"${id}" aún no está en Firestore. Se precargaron sus datos — toca «Guardar cambios» para crearlo.`, "info", { bubble: true });
+            } else {
+              showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info", { bubble: true });
+            }
+          } else {
+            return showToast(`No se encontró la tarjeta "${id}".`, "err", { bubble: true });
+          }
+          return;
+        }
+        const d = snap.data();
+        currentOwnerUid = d.ownerUid || "";
+        currentOwnerEmail = d.ownerEmail || "";
+        fillFormFromData(d, def);
+        showToast(`Tarjeta "${id}" cargada correctamente.`, "ok");
+      } catch (err) {
+        console.error(err);
+        showToast("Error al cargar la tarjeta. Revisa el ID o las reglas de Firestore.", "err", { bubble: true });
+      }
+    }
+
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault(); hideToast(); $("btnLogin").disabled = true;
+      try { await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value); }
+      catch (err) { console.error(err); showToast("Correo o contraseña incorrectos.", "err", { bubble: true }); }
+      finally { $("btnLogin").disabled = false; }
+    });
+    $("btnForgot").addEventListener("click", async () => {
+      const email = $("loginEmail").value.trim();
+      if (!email) return showToast("Escribe tu correo arriba y vuelve a tocar «¿Olvidaste tu contraseña?».", "info", { bubble: true });
+      try { await sendPasswordResetEmail(auth, email); showToast("Listo. Revisa tu correo (y Spam) para crear una contraseña nueva.", "ok", { bubble: true }); }
+      catch (err) { console.error(err); showToast("No se pudo enviar el correo.", "err", { bubble: true }); }
+    });
+    $("btnLogout").addEventListener("click", () => signOut(auth));
+    $("btnLoadTarjeta").addEventListener("click", () => loadTarjeta($("tarjetaIdInput").value));
+
+    $("tarjetaForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser || !currentDocId) return;
+      hideToast();
+
+      for (let i = 0; i < contactPhones.length; i++) {
+        if (String(contactPhones[i].phone || "").replace(/\D/g, "").length !== 10)
+          return showToast(`Teléfono #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+      }
+      for (let i = 0; i < whatsapps.length; i++) {
+        if (String(whatsapps[i].phone || "").replace(/\D/g, "").length !== 10)
+          return showToast(`WhatsApp #${i + 1} debe tener exactamente 10 dígitos.`, "err", { bubble: true });
+      }
+      for (let i = 0; i < cuentas.length; i++) {
+        const clabe = String(cuentas[i].clabe || "").replace(/\D/g, "");
+        if (clabe.length > 0 && clabe.length !== 18) return showToast(`Cuenta #${i + 1}: la CLABE debe tener 18 dígitos.`, "err", { bubble: true });
+        const sec = String(cuentas[i].secondaryValue || "").replace(/\D/g, "");
+        const isCard = (cuentas[i].secondaryLabel || "").toLowerCase().includes("tarjeta");
+        const exactSec = isCard ? 16 : 10;
+        if (sec.length > 0 && sec.length !== exactSec) return showToast(`Cuenta #${i + 1}: el número de ${isCard ? "tarjeta" : "cuenta"} debe tener ${exactSec} dígitos.`, "err", { bubble: true });
+      }
+
+      const mapsUrlVal = $("ubicacionMaps").value.trim();
+      if ($("ubicacionActivo").checked && !mapsUrlVal) {
+        $("ubicacionActivo").checked = false;
+        return showToast("Agrega el link de Google Maps para activar «Cómo llegar».", "err", { bubble: true });
+      }
+
+      $("btnSave").disabled = true;
+      const nombreVal = $("cardNombre").value.trim();
+      const payload = {
+        nombre: nombreVal,
+        contacto: {
+          nombre: nombreVal,
+          telefonos: contactPhones.map((p, i) => {
+            const full = formatPhoneForSave(p.phone);
+            return full ? { label: (p.label || `Teléfono ${i + 1}`).trim(), phone: full, display: formatPhoneSpaced(full) } : null;
+          }).filter(Boolean)
+        },
+        ubicacion: {
+          activo: $("ubicacionActivo").checked && Boolean(mapsUrlVal),
+          mapsUrl: mapsUrlVal,
+          texto: $("ubicacionTexto").value.trim()
+        },
+        redes: {
+          whatsapp: whatsapps.length > 0 ? formatPhoneForSave(whatsapps[0].phone) : "",
+          whatsapps: whatsapps.map((w, i) => {
+            const p = formatPhoneForSave(w.phone);
+            return p ? { label: (w.label || `WhatsApp ${i + 1}`).trim(), phone: p, display: formatPhoneSpaced(p) } : null;
+          }).filter(Boolean),
+          instagram: $("redInstagram").value.trim(),
+          facebook: $("redFacebook").value.trim(),
+          tiktok: $("redTiktok").value.trim()
+        },
+        cuentas: cuentas.map((c) => ({
+          banco: (c.banco || "").trim(),
+          etiqueta: (c.etiqueta || "").trim(),
+          titular: (c.titular || "").trim(),
+          clabe: (c.clabe || "").trim(),
+          secondaryLabel: (c.secondaryLabel || "Número de Cuenta").trim(),
+          secondaryValue: (c.secondaryValue || "").trim()
+        })),
+        dominio: DOMAIN,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        const ref = doc(db, COLLECTION_NAME, currentDocId);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          await updateDoc(ref, payload);
+        } else {
+          await setDoc(ref, {
+            ...payload,
+            ownerUid: currentOwnerUid || currentUser.uid,
+            ownerEmail: currentOwnerEmail || ($("ownerEmailInput")?.value.trim().toLowerCase() || "")
+          });
+        }
+        showToast("Cambios guardados. Toca «Ver tarjeta» para verlos en vivo.", "ok", { bubble: true });
+      } catch (err) {
+        console.error(err);
+        showToast("No tienes permiso para editar esta tarjeta o hubo un error al guardar.", "err", { bubble: true });
+      } finally {
+        $("btnSave").disabled = false;
+      }
+    });
+
+    function generateTempPassword() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$";
+      let out = "Gv-";
+      const arr = new Uint32Array(14);
+      crypto.getRandomValues(arr);
+      for (let i = 0; i < arr.length; i++) out += chars[arr[i] % chars.length];
+      return out;
+    }
+
+    $("btnSendAccess").addEventListener("click", async () => {
+      if (!currentUser || currentUser.uid !== ADMIN_UID) return;
+      const email = $("ownerEmailInput").value.trim().toLowerCase();
+      const slug = ($("tarjetaIdInput").value || currentDocId || "").trim().toLowerCase();
+      if (!email || !email.includes("@")) return showToast("Escribe un correo válido del dueño.", "err", { bubble: true });
+      if (!slug) return showToast("Primero indica el ID de la tarjeta (slug).", "err", { bubble: true });
+
+      const btn = $("btnSendAccess"); btn.disabled = true; hideToast();
+      let secondaryApp = null, createdUid = "", alreadyExisted = false;
+
+      try {
+        secondaryApp = initializeApp(firebaseConfig, `temp-onboard-card-${Date.now()}`);
+        const tempAuth = getAuth(secondaryApp); tempAuth.languageCode = "es";
+        try {
+          const cred = await createUserWithEmailAndPassword(tempAuth, email, generateTempPassword());
+          createdUid = cred.user.uid;
+          await signOut(tempAuth);
+        } catch (authErr) {
+          if (authErr.code === "auth/email-already-in-use") alreadyExisted = true;
+          else throw authErr;
+        }
+
+        const ref = doc(db, COLLECTION_NAME, slug);
+        const snap = await getDoc(ref);
+        const patch = { ownerEmail: email, dominio: DOMAIN, updatedAt: serverTimestamp() };
+        if (createdUid) patch.ownerUid = createdUid;
+        if (snap.exists()) await updateDoc(ref, patch);
+        else await setDoc(ref, { nombre: $("cardNombre").value.trim() || slug, ownerUid: createdUid || currentUser.uid, ownerEmail: email, dominio: DOMAIN, updatedAt: serverTimestamp() });
+
+        currentOwnerEmail = email;
+        if (createdUid) currentOwnerUid = createdUid;
+        await sendPasswordResetEmail(auth, email);
+        showToast(alreadyExisted ? `Correo vinculado y enlace enviado a ${email}.` : `¡Listo! Cuenta creada y enlace enviado a ${email}.`, "ok", { bubble: true });
+      } catch (err) {
+        console.error(err);
+        showToast("No se pudo activar el acceso. Revisa el correo o las reglas de Firestore.", "err", { bubble: true });
+      } finally {
+        if (secondaryApp) { try { await deleteApp(secondaryApp); } catch (_) {} }
+        btn.disabled = false;
+      }
+    });
+
+    async function initResetPasswordView() {
+      $("loginView").classList.add("hidden"); $("editorView").classList.add("hidden"); $("btnLogout").classList.add("hidden"); $("resetView").classList.remove("hidden");
+      try {
+        resetEmailResolved = await verifyPasswordResetCode(auth, oobCode);
+        $("resetEmailSubtitle").textContent = `Para tu cuenta: ${resetEmailResolved}`;
+      } catch (_) {
+        $("resetForm").classList.add("hidden"); $("resetEmailSubtitle").textContent = "Enlace no disponible"; $("resetErrorBox").classList.remove("hidden");
+      }
+    }
+    $("toggleNewPwdBtn").addEventListener("click", () => { const inp = $("newPassword"); inp.type = inp.type === "password" ? "text" : "password"; });
+    $("resetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p1 = $("newPassword").value, p2 = $("confirmPassword").value;
+      if (p1.length < 6) return showToast("La contraseña debe tener al menos 6 caracteres.", "err", { bubble: true });
+      if (p1 !== p2) return showToast("Las contraseñas no coinciden.", "err", { bubble: true });
+      $("btnResetSubmit").disabled = true; hideToast();
+      try { await confirmPasswordReset(auth, oobCode, p1); $("resetForm").classList.add("hidden"); $("resetSuccessBox").classList.remove("hidden"); }
+      catch (_) { showToast("El enlace expiró o hubo un error.", "err", { bubble: true }); }
+      finally { $("btnResetSubmit").disabled = false; }
+    });
+    const exitResetToLogin = () => {
+      const cleanUrl = `${location.pathname}${currentDocId ? `?id=${encodeURIComponent(currentDocId)}` : ""}`;
+      history.replaceState({}, "", cleanUrl);
+      $("resetView").classList.add("hidden"); $("loginView").classList.remove("hidden");
+      if (resetEmailResolved) $("loginEmail").value = resetEmailResolved;
+    };
+    $("btnGoToLogin").addEventListener("click", exitResetToLogin);
+    $("btnBackToLoginFromErr").addEventListener("click", exitResetToLogin);
+
+    if (actionMode === "resetPassword" && oobCode) {
+      initResetPasswordView();
+    } else {
+      onAuthStateChanged(auth, (user) => {
+        currentUser = user;
+        if (user) {
+          $("loginView").classList.add("hidden"); $("resetView").classList.add("hidden"); $("editorView").classList.remove("hidden"); $("btnLogout").classList.remove("hidden");
+          $("userEmailLabel").textContent = user.email || "";
+          const isAdmin = user.uid === ADMIN_UID;
+          $("roleBadge").textContent = isAdmin ? "Admin Go-Vex" : "Dueño de tarjeta";
+          $("adminAccessBox").classList.toggle("hidden", !isAdmin);
+          loadTarjeta(currentDocId);
+        } else {
+          $("loginView").classList.remove("hidden"); $("editorView").classList.add("hidden"); $("btnLogout").classList.add("hidden"); $("adminAccessBox").classList.add("hidden");
+        }
+      });
+    }
+  </script>
+</body>
+</html>
